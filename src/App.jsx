@@ -3190,8 +3190,7 @@ function completeScheduledReview(isDifficult = false) {
 
         {/* DAILY VERSE */}
         {active === "daily" && (
-          <section className="page-content feature-page">
-            <div className="page-title-row"><div><span className="section-kicker">وقفة يومية مع كتاب الله</span><h2>آية اليوم</h2><p>آية نتأمل معناها ونحمل أثرها معنا.</p></div><div className="memorize-title-icon"><CalendarDays size={27} /></div></div>
+        <section className={`page-content feature-page daily-verse-page ${profile.id === "student" ? "student-daily-verse" : ""}`}>            <div className="page-title-row"><div><span className="section-kicker">وقفة يومية مع كتاب الله</span><h2>آية اليوم</h2><p>آية نتأمل معناها ونحمل أثرها معنا.</p></div><div className="memorize-title-icon"><CalendarDays size={27} /></div></div>
             <article className="reflection-card daily-card">
               <span className="reflection-label"><Sparkles size={16} /> {todayDailyVerse.title}</span>
               {dailyLoading ? <div className="loading-state"><div className="loader" /> جارٍ تحميل الآية...</div> : dailyAyah ? <><p className="feature-ayah">{dailyAyah.text}</p><div className="verse-reference">سورة {dailyAyah.surah?.name || ""} · الآية {dailyAyah.numberInSurah}</div></> : <p className="feature-hint">تعذّر تحميل نص الآية. اتصل بالإنترنت ثم أعد المحاولة.</p>}

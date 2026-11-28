@@ -4066,3 +4066,128 @@ button:focus-visible, input:focus-visible {
     transform: none;
   }
 }
+
+/* ===== STUDENT DAILY VERSE ===== */
+
+.student-daily-verse {
+  position: relative;
+  padding: 24px;
+}
+
+.student-daily-verse .page-title-row {
+  margin-bottom: 24px;
+}
+
+.student-daily-verse .page-title-row h2 {
+  color: #eadbff;
+  font-size: 30px;
+}
+
+.student-daily-verse .page-title-row p {
+  color: #c4bfd9;
+}
+
+.student-daily-verse .memorize-title-icon {
+  color: #f4d48a;
+  background: rgba(244, 199, 107, .13);
+  border: 1px solid rgba(244, 199, 107, .3);
+  border-radius: 18px;
+}
+
+.student-daily-verse .daily-card {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 30px;
+  border: 1px solid rgba(207, 178, 255, .28);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(150, 116, 215, .2), transparent 45%),
+    linear-gradient(145deg, #282044, #171d36 75%);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .22);
+  text-align: center;
+}
+
+.student-daily-verse .daily-card::before {
+  content: "۞";
+  display: block;
+  color: rgba(244, 199, 107, .65);
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.student-daily-verse .reflection-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  color: #f5d58f;
+  background: rgba(244, 199, 107, .12);
+  border: 1px solid rgba(244, 199, 107, .23);
+}
+
+.student-daily-verse .feature-ayah {
+  color: #fff8e9;
+  font-size: clamp(25px, 3vw, 35px);
+  line-height: 2.1;
+  font-family: "Amiri", "Traditional Arabic", serif;
+  margin: 28px auto 18px;
+  max-width: 850px;
+}
+
+.student-daily-verse .verse-reference {
+  color: #e4c5ff;
+  margin: 15px 0 28px;
+  font-size: 14px;
+}
+
+.student-daily-verse .meaning-panel {
+  padding: 22px;
+  margin: 25px 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(190, 160, 255, .16);
+  text-align: right;
+}
+
+.student-daily-verse .meaning-panel strong {
+  color: #f4d48a;
+}
+
+.student-daily-verse .meaning-panel p {
+  color: #eee8fa;
+  line-height: 1.9;
+}
+
+.student-daily-verse .meaning-panel small {
+  color: #aaa5bf;
+}
+
+.student-daily-verse .secondary-button {
+  background: linear-gradient(110deg, #8061bd, #20a99d);
+  color: white;
+  border: none;
+  border-radius: 13px;
+  padding: 12px 22px;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.student-daily-verse .secondary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+@media (max-width: 760px) {
+  .student-daily-verse {
+    padding: 12px;
+  }
+
+  .student-daily-verse .daily-card {
+    padding: 25px 17px;
+  }
+
+  .student-daily-verse .feature-ayah {
+    font-size: 25px;
+    line-height: 2;
+  }
+}
