@@ -1628,7 +1628,64 @@ function completeScheduledReview(isDifficult = false) {
         )}
 
         {active === "home" && profile.id !== "child" && (
-          <section className="page-content">
+          <section className={`page-content adaptive-dashboard adaptive-dashboard-${profile.id}`}>
+            {profile.id === "student" && (
+              <div className="adaptive-welcome student-welcome">
+                <div className="adaptive-welcome-copy">
+                  <span className="adaptive-kicker"><GraduationCap size={16} /> مساحة الطالب</span>
+                  <h2>خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.</h2>
+                  <p>نظّم وردك، تابع قراءتك، وواصل الحفظ بوتيرتك الخاصة.</p>
+                  <div className="adaptive-actions">
+                    <button className="adaptive-primary" onClick={() => changePage("quran")}><BookOpen size={17} /> ابدأ ورد اليوم</button>
+                    <button className="adaptive-secondary" onClick={() => changePage("activity")}><CalendarDays size={17} /> تابع نشاطك</button>
+                  </div>
+                </div>
+                <div className="adaptive-summary-grid">
+                  <div><strong>{(readingHistory[todayKey()]?.surahs || []).length}</strong><span>سور قرأتها اليوم</span></div>
+                  <div><strong>{memorizedAyahs.length}</strong><span>آيات محفوظة</span></div>
+                  <div><strong>{getActivityStreak()}</strong><span>أيام الاستمرار</span></div>
+                </div>
+              </div>
+            )}
+
+            {profile.id === "hafiz" && (
+              <div className="adaptive-welcome hafiz-welcome">
+                <div className="adaptive-welcome-copy">
+                  <span className="adaptive-kicker"><BookOpen size={16} /> مساحة الحافظ</span>
+                  <h2>المراجعة المنتظمة سبيل تثبيت الحفظ.</h2>
+                  <p>ابدأ بالمراجعات المستحقة، ثم اختبر تثبيت الآيات بالحفظ الذكي.</p>
+                  <div className="adaptive-actions">
+                    <button className="adaptive-primary" onClick={() => changePage("review")}><CalendarDays size={17} /> مراجعة اليوم</button>
+                    <button className="adaptive-secondary" onClick={() => changePage("smart")}><Zap size={17} /> الحفظ الذكي</button>
+                  </div>
+                </div>
+                <div className="adaptive-summary-grid">
+                  <div><strong>{dueReviews.length}</strong><span>مراجعات مستحقة</span></div>
+                  <div><strong>{memorizedAyahs.length}</strong><span>آيات محفوظة</span></div>
+                  <div><strong>{smartCompleted}</strong><span>تمارين ذكية مكتملة</span></div>
+                </div>
+              </div>
+            )}
+
+            {profile.id === "teacher" && (
+              <div className="adaptive-welcome teacher-welcome">
+                <div className="adaptive-welcome-copy">
+                  <span className="adaptive-kicker"><Brain size={16} /> مساحة الأستاذ</span>
+                  <h2>رفقة تعليمية تبدأ بالتنظيم والمتابعة.</h2>
+                  <p>هذه نسخة تمهيدية من مساحة الأستاذ. إدارة الطلاب ومجموعاتهم وصلاحياتهم غير مفعّلة بعد.</p>
+                  <div className="adaptive-actions">
+                    <button className="adaptive-primary" onClick={() => changePage("quran")}><BookOpen size={17} /> تصفح القرآن</button>
+                    <button className="adaptive-secondary" onClick={() => changePage("journal")}><PenLine size={17} /> مساحة التأمل</button>
+                  </div>
+                </div>
+                <div className="teacher-preview-note">
+                  <Brain size={31} />
+                  <strong>معاينة مساحة الأستاذ</strong>
+                  <span>ستُضاف إدارة المتعلمين بعد إعداد قاعدة البيانات ونظام الصلاحيات.</span>
+                </div>
+              </div>
+            )}
+
             <div className="hero">
               <div className="hero-content">
                 <span className="hero-kicker">
