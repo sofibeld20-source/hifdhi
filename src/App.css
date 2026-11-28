@@ -3194,8 +3194,14 @@ button:focus-visible, input:focus-visible {
 .adaptive-summary-grid > div { min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 12px 8px; border: 1px solid var(--border); border-radius: 13px; background: rgba(5,14,28,.28); text-align: center; }
 .adaptive-summary-grid strong { color: var(--theme-accent, #e8edf7); font-size: 24px; line-height: 1.2; }
 .adaptive-summary-grid span { color: #9eacc2; font-size: 9px; line-height: 1.6; }
-.student-welcome { border-color: rgba(123,177,226,.28); background: radial-gradient(circle at 90% 10%, rgba(123,177,226,.13), transparent 35%), linear-gradient(115deg,#1b3452,#101d34); }
-.hafiz-welcome { border-color: rgba(105,185,139,.3); background: radial-gradient(circle at 90% 10%, rgba(105,185,139,.14), transparent 35%), linear-gradient(115deg,#174538,#102b25); }
+.student-welcome {
+  border: 1px solid rgba(190, 150, 255, .38);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(190, 130, 255, .22), transparent 38%),
+    radial-gradient(circle at 10% 90%, rgba(112, 80, 190, .16), transparent 40%),
+    linear-gradient(115deg, #30204f, #17102d);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .22);
+}.hafiz-welcome { border-color: rgba(105,185,139,.3); background: radial-gradient(circle at 90% 10%, rgba(105,185,139,.14), transparent 35%), linear-gradient(115deg,#174538,#102b25); }
 .teacher-welcome { border-color: rgba(158,139,220,.3); background: radial-gradient(circle at 90% 10%, rgba(158,139,220,.14), transparent 35%), linear-gradient(115deg,#352d54,#1c1a34); }
 .teacher-preview-note { flex: 0 0 min(34%, 285px); min-height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; border: 1px dashed rgba(194,181,240,.38); border-radius: 15px; color: #c2b5f0; background: rgba(8,7,23,.18); text-align: center; }
 .teacher-preview-note strong { color: #eee9ff; font-size: 12px; }
