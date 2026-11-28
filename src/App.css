@@ -3798,3 +3798,219 @@ button:focus-visible, input:focus-visible {
     padding: 18px;
   }
 }
+
+/* =====================================
+   HIFDHI STUDENT MODE - ROYAL VIOLET
+===================================== */
+
+.app[data-theme="student"] {
+  --theme-accent: #c4a5ff;
+  --theme-accent-bg: rgba(174, 130, 255, .16);
+  --gold: #d6b8ff;
+}
+
+/* SIDEBAR */
+.app[data-theme="student"] .sidebar {
+  background: linear-gradient(
+    180deg,
+    #211638 0%,
+    #171027 55%,
+    #100c20 100%
+  );
+}
+
+/* MAIN HERO */
+.app[data-theme="student"] .hero {
+  background:
+    radial-gradient(
+      circle at 77% 50%,
+      rgba(183, 137, 255, .23),
+      transparent 30%
+    ),
+    linear-gradient(
+      112deg,
+      #382354 0%,
+      #251638 57%,
+      #171027 100%
+    );
+}
+
+/* BRAND AND PRIMARY BUTTONS */
+.app[data-theme="student"] .brand-icon,
+.app[data-theme="student"] .primary-button {
+  color: #241535;
+  background: linear-gradient(
+    135deg,
+    #e4d2ff,
+    #b68aff
+  );
+}
+
+/* ACTIVE NAVIGATION */
+.app[data-theme="student"] .nav-item.active {
+  color: #f0e5ff;
+  background: rgba(174, 130, 255, .14);
+  border-color: rgba(190, 155, 255, .3);
+  box-shadow: inset -3px 0 0 #bd94ff;
+}
+
+.app[data-theme="student"] .nav-item.active svg,
+.app[data-theme="student"] .nav-active-dot {
+  color: #c4a5ff;
+  background: #c4a5ff;
+}
+
+/* WELCOME CARD */
+.student-welcome {
+  border: 1px solid rgba(190, 150, 255, .38);
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(190, 130, 255, .22),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(112, 80, 190, .16),
+      transparent 40%
+    ),
+    linear-gradient(
+      115deg,
+      #30204f,
+      #17102d
+    );
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .22);
+}
+
+.student-welcome .adaptive-kicker {
+  color: #d0b5ff;
+}
+
+.student-welcome .adaptive-welcome h2 {
+  color: #f5edff;
+}
+
+.student-welcome .adaptive-welcome p {
+  color: #c0b1d8;
+}
+
+/* SUMMARY STATISTICS */
+.student-welcome .adaptive-summary-grid > div {
+  border-color: rgba(190, 150, 255, .2);
+  background: rgba(12, 7, 27, .38);
+}
+
+.student-welcome .adaptive-summary-grid strong {
+  color: #d4b5ff;
+}
+
+.student-welcome .adaptive-summary-grid span {
+  color: #b5a5ce;
+}
+
+/* DASHBOARD CARDS */
+.student-tool-card {
+  border: 1px solid rgba(174, 130, 255, .22);
+  background: linear-gradient(
+    145deg,
+    #29203f,
+    #171127
+  );
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
+  transition: .25s ease;
+}
+
+.student-tool-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(190, 150, 255, .48);
+  box-shadow: 0 16px 35px rgba(112, 75, 180, .13);
+}
+
+/* CARD ICONS */
+.student-tool-icon {
+  color: #d1b4ff;
+  background: rgba(174, 130, 255, .15);
+}
+
+.student-tool-icon.goal-icon {
+  color: #e0c2ff;
+  background: rgba(174, 130, 255, .17);
+}
+
+/* CARD TEXT */
+.student-tool-heading h3 {
+  color: #f1e8ff;
+}
+
+.student-tool-heading small {
+  color: #b5a5ce;
+}
+
+.student-resume-detail {
+  color: #b9accd;
+}
+
+.student-resume-detail strong {
+  color: #e5d6ff;
+}
+
+/* BUTTONS */
+.student-tool-button {
+  color: #241535;
+  border-color: rgba(190, 150, 255, .3);
+  background: linear-gradient(
+    135deg,
+    #e2d0ff,
+    #b58aff
+  );
+}
+
+.student-tool-button:hover {
+  box-shadow: 0 5px 20px rgba(174, 130, 255, .2);
+}
+
+/* DAILY GOAL */
+.student-goal-edit {
+  color: #d0c2e5;
+}
+
+.student-goal-edit input {
+  color: #f5edff;
+  border-color: rgba(190, 150, 255, .35);
+  background: rgba(12, 7, 27, .5);
+}
+
+.student-goal-progress-row {
+  color: #c2b3d8;
+}
+
+.student-goal-progress-row strong {
+  color: #d6b8ff;
+}
+
+.student-goal-track {
+  background: rgba(8, 5, 19, .65);
+}
+
+.student-goal-track span {
+  background: linear-gradient(
+    90deg,
+    #8e65d6,
+    #d5b5ff
+  );
+}
+
+.student-goal-note {
+  color: #b7a8cc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  .student-welcome {
+    border-radius: 18px;
+  }
+
+  .student-tool-card {
+    border-radius: 15px;
+  }
+}
