@@ -2281,7 +2281,7 @@ button:focus-visible, input:focus-visible {
   .journey-count { display: none; }
 }
 
-/* ØªØ­Ø³ÙŠÙ† Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø³ÙˆØ± ÙˆØ£Ø²Ø±Ø§Ø±Ù‡Ø§ */
+/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â¨Ã˜Â·Ã˜Â§Ã™â€šÃ˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â³Ã™Ë†Ã˜Â± Ã™Ë†Ã˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â±Ã™â€¡Ã˜Â§ */
 .surah-card {
   display: flex;
   align-items: stretch;
@@ -2331,7 +2331,7 @@ button:focus-visible, input:focus-visible {
   cursor: default;
 }
 
-/* ØªØ­Ø³ÙŠÙ† Ø§Ù„Ù…ÙŠØ²Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© */
+/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â§Ã™â€žÃ™â€¦Ã™Å Ã˜Â²Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â© */
 .daily-card {
   margin-top: 15px;
 }
@@ -2674,7 +2674,7 @@ button:focus-visible, input:focus-visible {
 
 
 /* =========================================
-   HIFDHI ADAPTIVE â€” PROFILE SELECTION
+   HIFDHI ADAPTIVE Ã¢â‚¬â€ PROFILE SELECTION
 ========================================= */
 
 .profile-onboarding {
@@ -3172,7 +3172,7 @@ button:focus-visible, input:focus-visible {
     url("/images/hifdhi-bg.png") center / cover no-repeat;
 }
 
-/* HIFDHI Adaptive â€” dedicated dashboards for each learning profile */
+/* HIFDHI Adaptive Ã¢â‚¬â€ dedicated dashboards for each learning profile */
 .adaptive-dashboard { padding-bottom: 36px; }
 .adaptive-welcome {
   display: flex; align-items: center; justify-content: space-between; gap: 28px;
@@ -3287,34 +3287,58 @@ button:focus-visible, input:focus-visible {
 }
 
 
-/* Student planning and Hafiz review panels — isolated from Quran data. */
-.student-planner-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:16px; margin:0 0 22px; }
-.student-plan-card, .hafiz-review-panel { min-width:0; padding:20px; border:1px solid rgba(123,177,226,.23); border-radius:17px; background:linear-gradient(145deg,rgba(25,48,76,.94),rgba(15,29,49,.96)); }
-.student-plan-heading { display:flex; align-items:center; gap:11px; margin-bottom:15px; }
-.student-plan-heading > span { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:rgba(123,177,226,.13); font-size:21px; }
-.student-plan-heading small { color:#91bde5; font-size:10px; }
-.student-plan-heading h3 { margin:3px 0 0; color:#eef5ff; font-size:15px; }
-.student-target-label { display:block; margin:8px 0; color:#afc0d5; font-size:10px; }
-.student-plan-card input { min-width:0; width:100%; padding:9px 11px; color:#edf4ff; border:1px solid rgba(157,190,224,.2); border-radius:9px; outline:none; background:rgba(5,15,28,.35); font:inherit; font-size:11px; }
-.student-plan-card input:focus { border-color:#83b8e7; }
-.student-goal-track { height:8px; margin-top:15px; overflow:hidden; border-radius:20px; background:rgba(157,190,224,.13); }
-.student-goal-track span { display:block; height:100%; border-radius:20px; background:linear-gradient(90deg,#6ca8dd,#a5d2f5); transition:width .2s ease; }
-.student-plan-card > p { color:#9fb2ca; font-size:10px; }
-.student-plan-card > button { margin-top:7px; }
-.student-week-list { display:grid; gap:7px; }
-.student-week-list label { display:grid; grid-template-columns:62px minmax(0,1fr); align-items:center; gap:9px; }
-.student-week-list label strong { color:#a9c8e5; font-size:10px; }
-.student-week-list input { padding:7px 9px; }
-.hafiz-review-panel { margin:0 0 22px; border-color:rgba(105,185,139,.25); background:linear-gradient(145deg,rgba(22,65,52,.88),rgba(13,38,33,.96)); }
-.hafiz-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
-.hafiz-panel-heading > div > span { color:#9bd4b5; font-size:10px; }
-.hafiz-panel-heading h3 { margin:4px 0 0; color:#eff9f2; font-size:16px; }
-.hafiz-due-count { padding:7px 10px; color:#bde6ce; border:1px solid rgba(105,185,139,.25); border-radius:9px; background:rgba(105,185,139,.1); font-size:10px; }
-.hafiz-due-list { display:grid; gap:7px; }
-.hafiz-due-list button { display:flex; align-items:center; gap:10px; min-width:0; padding:10px; color:#e5f3e9; text-align:right; border:1px solid rgba(150,210,172,.13); border-radius:10px; background:rgba(4,25,19,.22); cursor:pointer; }
-.hafiz-due-list button > span { display:grid; place-items:center; width:30px; height:30px; flex:0 0 auto; color:#a9dfbd; border-radius:8px; background:rgba(105,185,139,.13); }
-.hafiz-due-list button strong { flex:1; font-size:11px; }
-.hafiz-due-list button small { color:#a4c6b0; font-size:10px; }
-.hafiz-empty-note { color:#b3cdbb; font-size:11px; line-height:1.8; }
-.hafiz-panel-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-@media(max-width:760px) { .student-planner-grid { grid-template-columns:1fr; } }
+/* HIFDHI Kids dashboard - illustrated night-sky layout */
+.child-dashboard-v2 { --child-gold:#ffd36f; --child-pink:#f59ac4; }
+.child-hero-v2 {
+  position:relative; min-height:330px; display:grid;
+  grid-template-columns:minmax(0,1fr) 220px; align-items:center; gap:22px;
+  padding:28px 30px; overflow:hidden; border-radius:26px;
+  border:1px solid rgba(255,255,255,.16);
+  background:radial-gradient(ellipse at 30% 100%,rgba(106,125,224,.65),transparent 43%),
+    radial-gradient(circle at 73% 18%,rgba(255,206,111,.2),transparent 22%),
+    linear-gradient(115deg,#142b66 0%,#273b91 54%,#4c459b 100%);
+  box-shadow:0 18px 40px rgba(7,15,48,.24);
+}
+.child-hero-v2:before,.child-hero-v2:after {content:"âœ¦  Â·  âœ§     Â·      âœ¦";position:absolute;color:#ffe19a;letter-spacing:18px;opacity:.8;pointer-events:none}
+.child-hero-v2:before{top:18px;left:25px}.child-hero-v2:after{bottom:20px;left:35%;font-size:20px}
+.child-hero-copy{position:relative;z-index:2;max-width:560px}
+.child-hero-v2 h2{font-size:clamp(27px,3.3vw,43px);line-height:1.45;color:#fff;margin:14px 0}
+.child-hero-v2 h2 em{font-style:normal;color:#ffd36f}
+.child-hero-v2 p{display:inline-flex;padding:10px 16px;border-radius:30px;background:#f5e5ff;color:#26346d;font-weight:800;font-size:13px}
+.child-hero-v2 .child-main-button{display:flex;width:max-content;margin-top:12px;background:linear-gradient(135deg,#ff9bc8,#ed4d9b);color:#fff;border-radius:30px;padding:12px 25px;box-shadow:0 5px 0 #b92d72}
+.child-hero-illustration{position:absolute;left:31%;bottom:-15px;width:38%;height:90%;display:grid;place-items:center;pointer-events:none}
+.hero-moon{position:absolute;top:2px;right:15%;font-size:88px;color:#ffe49b;text-shadow:0 0 28px #ffd77b}
+.hero-mosque{position:absolute;bottom:28px;left:25%;font-size:120px;filter:drop-shadow(0 10px 10px #111a48)}
+.hero-quran{position:absolute;bottom:20px;left:8%;font-size:76px;transform:rotate(-9deg);filter:drop-shadow(0 8px 7px #10183e)}
+.hero-sparkles{position:absolute;top:35%;left:8%;font-size:24px;color:#ffe29b;letter-spacing:15px}
+.child-star-panel{position:relative;z-index:2;align-self:center;display:flex;flex-direction:column;align-items:center;gap:7px;padding:24px 17px;border:1px solid rgba(255,255,255,.2);border-radius:25px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);color:#fff;text-align:center}
+.child-star-panel .star-big{font-size:48px;filter:drop-shadow(0 5px 5px #17234f)}
+.child-star-panel strong{font-size:38px;color:#ffda7c;line-height:1}
+.child-star-panel b{font-size:13px}.child-star-panel .child-reward-track{width:100%;margin:10px 0 4px}
+.child-star-panel small{font-size:11px;color:#f0e9ff}
+.child-main-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:18px}
+.child-challenge-v2{margin:0;padding:23px;background:linear-gradient(135deg,#f6e9ff,#d9d4ff);border:0;color:#192957;box-shadow:0 12px 25px rgba(10,20,60,.13)}
+.child-challenge-v2 .child-card-heading h3{color:#1c2d63}.child-challenge-v2 .child-card-heading>div>span{color:#5d6093}
+.child-challenge-v2>p{color:#394777}.child-challenge-v2>small{color:#6e70a0}
+.child-challenge-v2 .child-points-pill{background:#d7c4ff;color:#3d347e;border:0}
+.child-challenge-v2 .child-complete-button{background:linear-gradient(135deg,#ff8fc0,#ed4c9a);color:#fff;border-radius:25px;box-shadow:0 4px 0 #bd3978}
+.child-task-progress{display:flex;align-items:center;gap:12px;margin:12px 0;color:#172b63;font-weight:900}
+.child-task-progress>span{height:10px;flex:1;overflow:hidden;border-radius:20px;background:#c9bdf0}
+.child-task-progress i{display:block;height:100%;border-radius:inherit;background:#f18ab9;transition:width .25s}
+.child-achievements-card{padding:22px;border-radius:22px;background:linear-gradient(140deg,#304c9e,#3d4ca6);border:1px solid rgba(255,255,255,.17);color:#fff}
+.child-achievements-card h3{margin:0 0 18px;font-size:19px}
+.child-achievement-medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.child-achievement-medals>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.child-achievement-medals span{font-size:42px;filter:drop-shadow(0 5px 5px #1a2861)}
+.child-achievement-medals b{font-size:11px;color:#ffe18b}.child-achievement-medals small{font-size:11px;color:#fff}
+.child-reward-v2{margin-top:16px;background:linear-gradient(135deg,#3b4fa0,#283b83)}
+.child-reward-v2 .child-reward-trophy{font-size:45px}
+.child-shortcut-heading{margin:22px 0 12px;color:#fff;font-size:19px;font-weight:900}
+.child-quick-v2{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+.child-quick-v2 button{align-items:center;text-align:center;justify-content:center;min-height:125px;border-radius:22px;color:#17264f;background:linear-gradient(145deg,#74d5fa,#42a9e9);border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 0 #287bc1}
+.child-quick-v2 button:nth-child(2){background:linear-gradient(145deg,#d39aff,#9d62e8);box-shadow:0 6px 0 #713bb7}
+.child-quick-v2 button:nth-child(3){background:linear-gradient(145deg,#ffd16c,#ff9b37);box-shadow:0 6px 0 #c96b20}
+.child-quick-v2 button:nth-child(4){background:linear-gradient(145deg,#ffa9d2,#f06cae);box-shadow:0 6px 0 #bc4380}
+.child-quick-v2 button>span{font-size:39px}.child-quick-v2 strong{font-size:13px}
+@media(max-width:900px){.child-hero-v2{grid-template-columns:minmax(0,1fr) 180px}.child-hero-illustration{opacity:.55;left:25%;width:40%}.child-quick-v2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.child-hero-v2{grid-template-columns:1fr;padding:23px;min-height:0}.child-hero-illustration{opacity:.18;left:15%;width:70%;height:100%}.child-star-panel{max-width:none;display:grid;grid-template-columns:auto auto 1fr;justify-items:center;padding:13px}.child-star-panel .star-big{font-size:30px}.child-star-panel strong{font-size:27px}.child-star-panel .child-reward-track,.child-star-panel small{grid-column:1/-1}.child-main-grid{grid-template-columns:1fr}.child-achievement-medals span{font-size:34px}.child-quick-v2{grid-template-columns:repeat(2,minmax(0,1fr))}}
