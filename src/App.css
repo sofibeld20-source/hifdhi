@@ -3792,3 +3792,128 @@ button:focus-visible, input:focus-visible {
     padding: 18px;
   }
 }
+/* =================================
+   HIFDHI - COLORFUL STUDENT THEME
+================================= */
+
+.adaptive-dashboard-student {
+  --student-purple: #8875ed;
+  --student-teal: #39c9b8;
+  --student-pink: #d98acb;
+  --student-gold: #f2c66d;
+}
+
+/* Welcome card */
+.adaptive-dashboard-student .student-welcome {
+  border: 1px solid rgba(157, 139, 255, .35);
+  background:
+    radial-gradient(circle at 12% 15%, rgba(136,117,237,.28), transparent 35%),
+    radial-gradient(circle at 90% 90%, rgba(57,201,184,.18), transparent 35%),
+    linear-gradient(120deg, #25234e, #172943 65%, #153b48);
+  box-shadow: 0 15px 40px rgba(0,0,0,.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.adaptive-dashboard-student .student-welcome h2 {
+  color: #fff;
+}
+
+.adaptive-dashboard-student .student-welcome p {
+  color: #d0d4eb;
+}
+
+.adaptive-dashboard-student .student-welcome .adaptive-kicker {
+  color: #c2b6ff;
+}
+
+/* Main action */
+.adaptive-dashboard-student .adaptive-primary {
+  background: linear-gradient(120deg, #9b88ff, #6f8cf4);
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 18px rgba(136,117,237,.25);
+}
+
+.adaptive-dashboard-student .adaptive-secondary {
+  background: rgba(57,201,184,.12);
+  border: 1px solid rgba(57,201,184,.3);
+  color: #8ce6d9;
+}
+
+/* Continue reading + daily plan */
+.adaptive-dashboard-student .student-tool-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(136,117,237,.16), transparent 45%),
+    linear-gradient(145deg, #202d4b, #14253b);
+  border: 1px solid rgba(136,117,237,.27);
+  box-shadow: 0 12px 30px rgba(0,0,0,.16);
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.adaptive-dashboard-student .student-tool-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(57,201,184,.5);
+}
+
+.adaptive-dashboard-student .student-tool-card:nth-child(2) {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242,198,109,.16), transparent 45%),
+    linear-gradient(145deg, #26304a, #17263b);
+  border-color: rgba(242,198,109,.25);
+}
+
+.adaptive-dashboard-student .student-tool-icon {
+  background: rgba(136,117,237,.2);
+  color: #b9aaff;
+}
+
+.adaptive-dashboard-student .student-tool-icon.goal-icon {
+  background: rgba(242,198,109,.16);
+  color: #f2c66d;
+}
+
+.adaptive-dashboard-student .student-tool-button {
+  background: linear-gradient(120deg, #8d7af0, #6d9eea);
+  color: #fff;
+  border: none;
+}
+
+/* Daily progress */
+.adaptive-dashboard-student .student-goal-track {
+  background: #303b58;
+}
+
+.adaptive-dashboard-student .student-goal-track span {
+  background: linear-gradient(90deg, #39c9b8, #8875ed, #f2c66d);
+}
+
+/* Quran hero */
+.adaptive-dashboard-student .hero {
+  border-color: rgba(57,201,184,.25);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(217,138,203,.17), transparent 35%),
+    radial-gradient(circle at 90% 80%, rgba(57,201,184,.16), transparent 35%),
+    linear-gradient(120deg, #20274a, #142b40);
+}
+
+/* Statistics */
+.adaptive-dashboard-student .stat-card {
+  border-color: rgba(136,117,237,.2);
+  background: linear-gradient(145deg, #202d49, #14243a);
+}
+
+.adaptive-dashboard-student .section-kicker {
+  color: #b9aaff;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .adaptive-dashboard-student .student-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adaptive-dashboard-student .student-welcome {
+    padding: 20px;
+  }
+}
