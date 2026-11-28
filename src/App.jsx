@@ -37,6 +37,7 @@ const menu = [
   { id: "challenge", label: "تحدي التطبيق", icon: Gift },
   { id: "journal", label: "بصمتي القرآنية", icon: PenLine },
   { id: "journey", label: "خريطة رحلتي", icon: Map },
+  { id: "games", label: "ألعابي الدينية", icon: Gift },
 ];
 
 const reciters = [
@@ -226,10 +227,44 @@ const dailyChallenges = [
   { title: "العفو", description: "اترك جدالًا لا فائدة منه، أو سامح في أمر تستطيع تجاوزه.", value: "العفو" },
 ];
 
+const childQuizQuestions = [
+  { question: "ما اسم الكتاب الذي أنزله الله على النبي محمد ﷺ؟", options: ["التوراة", "القرآن الكريم", "الإنجيل"], answer: "القرآن الكريم", explanation: "القرآن الكريم هو كتاب الله الذي أُنزل على النبي محمد ﷺ." },
+  { question: "كم عدد الصلوات المفروضة في اليوم والليلة؟", options: ["ثلاث صلوات", "خمس صلوات", "سبع صلوات"], answer: "خمس صلوات", explanation: "الصلوات المفروضة خمس في اليوم والليلة." },
+  { question: "من هو النبي الذي ابتلعه الحوت؟", options: ["يونس عليه السلام", "موسى عليه السلام", "يوسف عليه السلام"], answer: "يونس عليه السلام", explanation: "يونس عليه السلام التقمه الحوت، فدعا ربه فاستجاب له." },
+  { question: "ما أول سورة في المصحف؟", options: ["سورة البقرة", "سورة الفاتحة", "سورة الإخلاص"], answer: "سورة الفاتحة", explanation: "سورة الفاتحة هي أول سورة في ترتيب المصحف." },
+  { question: "إلى أي جهة يتجه المسلمون في الصلاة؟", options: ["نحو الكعبة", "نحو المسجد الأقصى دائمًا", "نحو الشرق دائمًا"], answer: "نحو الكعبة", explanation: "قبلة المسلمين هي الكعبة المشرفة في مكة المكرمة." },
+];
+
+const wuduStepsCorrect = [
+  "النية والتسمية",
+  "غسل الكفين",
+  "المضمضة والاستنشاق",
+  "غسل الوجه",
+  "غسل اليدين إلى المرفقين",
+  "مسح الرأس والأذنين",
+  "غسل الرجلين إلى الكعبين",
+];
+
+const prophetStories = [
+  { id: "nuh", title: "النبي نوح عليه السلام", emoji: "🚢", text: "دعا نوح عليه السلام قومه إلى عبادة الله، وصبر على دعوتهم زمنًا طويلًا. وأمره الله أن يصنع السفينة، فكانت النجاة لمن آمن معه.", lesson: "نتعلم الصبر والثبات، وألا نيأس من فعل الخير." },
+  { id: "yusuf", title: "النبي يوسف عليه السلام", emoji: "🌙", text: "مرّ يوسف عليه السلام بابتلاءات كثيرة، ثم أكرمه الله ومكّنه في الأرض. وعندما اجتمع بأهله، قابل إساءتهم بالعفو والإحسان.", lesson: "نتعلم الصبر والعفة والعفو عند المقدرة." },
+  { id: "yunus", title: "النبي يونس عليه السلام", emoji: "🌊", text: "دعا يونس عليه السلام ربّه وهو في الظلمات، فاستجاب الله له ونجّاه من الغم.", lesson: "نتعلم الرجوع إلى الله والدعاء وعدم فقدان الأمل." },
+];
+
 function App() {
-  const [profile, setProfile] = useState(() =>
-    readStorage("hifdhi-learning-profile", null)
+ const [profile, setProfile] = useState(() => {
+  const savedProfile = readStorage("hifdhi-learning-profile", null);
+
+  if (!savedProfile) return null;
+
+  const originalProfile = learningProfiles.find(
+    (item) => item.id === savedProfile.id
   );
+
+  return originalProfile
+    ? { ...originalProfile, ...savedProfile, icon: originalProfile.icon }
+    : null;
+});
   const [active, setActive] = useState("home");
   const [authOpen, setAuthOpen] = useState(false);
 const [authEmail, setAuthEmail] = useState("");
@@ -353,6 +388,20 @@ const [showReviewAnswer, setShowReviewAnswer] = useState(false);
   const [journalVerse, setJournalVerse] = useState("");
   const [journalLearning, setJournalLearning] = useState("");
   const [journalAction, setJournalAction] = useState("");
+  const [childGamePoints, setChildGamePoints] = useState(() => readStorage("hifdhi-child-game-points", 0));
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizAnswer, setQuizAnswer] = useState("");
+  const [quizScore, setQuizScore] = useState(0);
+  const [quizFinished, setQuizFinished] = useState(false);
+  const [wuduOrder, setWuduOrder] = useState(["غسل الوجه", "غسل الكفين", "النية والتسمية", "غسل اليدين إلى المرفقين", "المضمضة والاستنشاق", "غسل الرجلين إلى الكعبين", "مسح الرأس والأذنين"]);
+  const [wuduChecked, setWuduChecked] = useState(false);
+  const [wuduRewarded, setWuduRewarded] = useState(false);
+  const [selectedStory, setSelectedStory] = useState(null);
+
+  useEffect(() => {
+    localStorage.setItem("hifdhi-child-game-points", JSON.stringify(childGamePoints));
+  }, [childGamePoints]);
+
 
   const todayChallenge = dailyChallenges[Math.floor(new Date().setHours(0,0,0,0) / 86400000) % dailyChallenges.length];
   const todayDailyVerse = dailyVerses[Math.floor(new Date().setHours(0,0,0,0) / 86400000) % dailyVerses.length];
@@ -1308,17 +1357,23 @@ function completeScheduledReview(isDifficult = false) {
       : `سورة رقم ${smartSurah}`;
 
   function chooseLearningProfile(selectedProfile) {
-    setProfile(selectedProfile);
-    localStorage.setItem(
-      "hifdhi-learning-profile",
-      JSON.stringify(selectedProfile)
-    );
-  }
+  const originalProfile = learningProfiles.find(
+    (item) => item.id === selectedProfile.id
+  );
+
+  if (!originalProfile) return;
+
+  setProfile(originalProfile);
+
+  localStorage.setItem(
+    "hifdhi-learning-profile",
+    JSON.stringify({ id: originalProfile.id })
+  );
+}
 
   if (!profile) {
     return (
-      <div className="profile-onboarding" dir="rtl">
-        <div className="profile-onboarding-glow profile-glow-one" />
+<div className="profile-onboarding welcome-page" dir="rtl">        <div className="profile-onboarding-glow profile-glow-one" />
         <div className="profile-onboarding-glow profile-glow-two" />
         <div className="profile-onboarding-inner">
           <div className="profile-brand">
@@ -1406,12 +1461,15 @@ function completeScheduledReview(isDifficult = false) {
             setMobileMenu(false);
           }}
         >
-          <span className="profile-switch-icon">
-            {(() => {
-              const CurrentIcon = profile.icon || GraduationCap;
-              return <CurrentIcon size={17} />;
-            })()}
-          </span>
+        <span className="profile-switch-icon">
+  {(() => {
+    const Icon = learningProfiles.find(
+      (item) => item.id === profile.id
+    )?.icon || GraduationCap;
+
+    return <Icon size={17} />;
+  })()}
+</span>
           <span>
             <small>الوضع الحالي</small>
             <strong>{profile.title}</strong>
@@ -1422,7 +1480,7 @@ function completeScheduledReview(isDifficult = false) {
         <div className="sidebar-label">القائمة الرئيسية</div>
 
         <nav className="nav-list">
-          {menu.map((item) => {
+          {menu.filter((item) => item.id !== "games" || profile.id === "child").map((item) => {
             const Icon = item.icon;
 
             return (
@@ -1518,98 +1576,140 @@ function completeScheduledReview(isDifficult = false) {
 
         {/* HOME */}
         {active === "home" && profile.id === "child" && (
-          <section className="page-content child-dashboard">
-            <div className="child-welcome-card">
-              <div className="child-welcome-copy">
+          <section className="page-content child-dashboard child-dashboard-v2">
+            <div className="child-hero-v2">
+              <div className="child-hero-copy">
                 <span className="child-eyebrow"><Sparkles size={15} /> مغامرتك القرآنية</span>
-                <h2>أهلاً يا بطل القرآن! 🌈</h2>
-                <p>كل آية تتعلمها وكل خطوة تقوم بها تقرّبك من هدفك. هيا نبدأ إنجازًا جديدًا اليوم!</p>
+                <h2>مرحباً بك في عالم<br /><em>HIFDHI الرائع!</em></h2>
+                <p>لنستمر في حفظ القرآن ونيل رضا الله ⭐</p>
                 <button className="child-main-button" onClick={() => changePage("quran")}>
                   <BookOpen size={18} /> ابدأ القراءة <ArrowRight size={17} />
                 </button>
               </div>
-              <div className="child-welcome-art" aria-hidden="true">
-                <span className="child-art-star star-a">✦</span>
-                <span className="child-art-star star-b">✧</span>
-                <span className="child-art-book">📖</span>
-                <span className="child-art-spark">✨</span>
+              <div className="child-hero-illustration" aria-hidden="true">
+                <span className="hero-moon">☾</span><span className="hero-mosque">🕌</span>
+                <span className="hero-quran">📖</span><span className="hero-sparkles">✦ ✧ ✦</span>
               </div>
-            </div>
-
-            <div className="child-stats-grid">
-              <article className="child-stat-card child-stars-card">
-                <span className="child-stat-icon">⭐</span>
+              <aside className="child-star-panel">
+                <span className="star-big">⭐</span>
                 <strong>{childStars}</strong>
-                <span>نجوم جمعتها</span>
-              </article>
-              <article className="child-stat-card">
-                <span className="child-stat-icon">📖</span>
-                <strong>{readSurahsCount}</strong>
-                <span>سور قرأتها</span>
-              </article>
-              <article className="child-stat-card">
-                <span className="child-stat-icon">🧠</span>
-                <strong>{memorizedAyahs.length}</strong>
-                <span>آيات حفظتها</span>
-              </article>
-              <article className="child-stat-card">
-                <span className="child-stat-icon">🔥</span>
-                <strong>{getActivityStreak()}</strong>
-                <span>أيام نشاط متتالية</span>
-              </article>
+                <b>نجمتك الآن</b>
+                <div className="child-reward-track"><div style={{ width: `${childRewardProgress}%` }} /></div>
+                <small>{nextChildReward ? `إلى المستوى القادم 🏆 ${nextChildReward.stars - childStars} نجمة` : "وصلت إلى كل المكافآت!"}</small>
+              </aside>
             </div>
 
-            <div className="child-challenge-card">
-              <div className="child-card-heading">
-                <span className="child-card-icon">🎯</span>
-                <div>
-                  <span>مهمة اليوم</span>
-                  <h3>{todayChallenge.title}</h3>
+            <div className="child-main-grid">
+              <article className="child-challenge-card child-challenge-v2">
+                <div className="child-card-heading">
+                  <span className="child-card-icon">🎯</span>
+                  <div><span>مهمتك اليومية</span><h3>{todayChallenge.title}</h3></div>
+                  <span className="child-points-pill">+10 ⭐</span>
                 </div>
-                <span className="child-points-pill">+10 ⭐</span>
-              </div>
-              <p>{todayChallenge.description}</p>
-              <button
-                className="child-complete-button"
-                disabled={Boolean(challengeDone[todayKey()])}
-                onClick={() => setChallengeDone((old) => ({ ...old, [todayKey()]: true }))}
-              >
-                {challengeDone[todayKey()] ? <><Check size={18} /> أحسنت! أكملت مهمة اليوم</> : <><Trophy size={18} /> أكملت المهمة</>}
-              </button>
-              <small>اختَر إنجاز المهمة عندما تنتهي منها فعلًا. كل إنجاز يمنحك 10 نجوم.</small>
+                <p>{todayChallenge.description}</p>
+                <div className="child-task-progress"><strong>{challengeDone[todayKey()] ? "1 / 1" : "0 / 1"}</strong><span><i style={{ width: challengeDone[todayKey()] ? "100%" : "0%" }} /></span></div>
+                <button className="child-complete-button" disabled={Boolean(challengeDone[todayKey()])}
+                  onClick={() => setChallengeDone((old) => ({ ...old, [todayKey()]: true }))}>
+                  {challengeDone[todayKey()] ? <><Check size={18} /> أحسنت! أكملت مهمة اليوم</> : <><Trophy size={18} /> أكملت المهمة</>}
+                </button>
+                <small>اختَر إنجاز المهمة عندما تنتهي منها فعلًا. كل إنجاز يمنحك 10 نجوم.</small>
+              </article>
+
+              <article className="child-achievements-card">
+                <h3>إنجازاتك 🏆</h3>
+                <div className="child-achievement-medals">
+                  <div><span>🥇</span><b>أيام متتالية</b><small>{getActivityStreak()} يوم</small></div>
+                  <div><span>🏅</span><b>مهام مكتملة</b><small>{Object.values(challengeDone).filter(Boolean).length}</small></div>
+                  <div><span>🎖️</span><b>آيات محفوظة</b><small>{memorizedAyahs.length}</small></div>
+                </div>
+              </article>
             </div>
 
-            <div className="child-reward-card">
+            <div className="child-reward-card child-reward-v2">
               <div className="child-reward-top">
-                <div>
-                  <span className="child-section-kicker">طريق المكافآت</span>
-                  <h3>{nextChildReward ? `باقي لك ${nextChildReward.stars - childStars} نجمة للمكافأة القادمة` : "رائع! وصلت إلى كل المكافآت"}</h3>
-                </div>
-                <span className="child-reward-trophy">🏆</span>
+                <div><span className="child-section-kicker">طريق المكافآت</span>
+                  <h3>{nextChildReward ? `باقي لك ${nextChildReward.stars - childStars} نجمة للمكافأة القادمة` : "رائع! وصلت إلى كل المكافآت"}</h3></div>
+                <span className="child-reward-trophy">🎁</span>
               </div>
-              <div className="child-reward-track"><div style={{ width: `${childRewardProgress}%` }} /></div>
               <div className="child-reward-progress-label"><span>{childStars} نجمة</span><span>{nextChildReward ? `${nextChildReward.stars} نجمة` : "كل المكافآت مفتوحة"}</span></div>
               <div className="child-reward-list">
                 {childRewards.map((reward) => (
                   <div className={`child-reward-item ${childStars >= reward.stars ? "unlocked" : ""}`} key={reward.stars}>
-                    <span>{reward.icon}</span>
-                    <small>{reward.title}</small>
-                    <b>{childStars >= reward.stars ? "مفتوحة" : `${reward.stars} ⭐`}</b>
+                    <span>{reward.icon}</span><small>{reward.title}</small><b>{childStars >= reward.stars ? "مفتوحة" : `${reward.stars} ⭐`}</b>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="child-quick-actions">
-              <button onClick={() => changePage("memorize")}><span>🧠</span><strong>وقت الحفظ</strong><small>تدرّب على آيات جديدة</small></button>
-              <button onClick={() => changePage("challenge")}><span>🎁</span><strong>تحديات أخرى</strong><small>اكتشف قيمة جديدة</small></button>
-              <button onClick={() => changePage("activity")}><span>🌟</span><strong>إنجازاتي</strong><small>شاهد رحلتك وتقدمك</small></button>
+            <div className="child-shortcut-heading">اختصارات سريعة ⚡</div>
+            <div className="child-quick-actions child-quick-v2">
+              <button onClick={() => changePage("quran")}><span>📖</span><strong>القرآن الكريم</strong></button>
+              <button onClick={() => changePage("memorize")}><span>🧠</span><strong>وقت الحفظ</strong></button>
+              <button onClick={() => changePage("challenge")}><span>🎮</span><strong>ألعابي الدينية</strong></button>
+              <button onClick={() => changePage("activity")}><span>🗺️</span><strong>رحلتي القرآنية</strong></button>
             </div>
           </section>
         )}
 
         {active === "home" && profile.id !== "child" && (
-          <section className="page-content">
+          <section className={`page-content adaptive-dashboard adaptive-dashboard-${profile.id}`}>
+            {profile.id === "student" && (
+              <div className="adaptive-welcome student-welcome">
+                <div className="adaptive-welcome-copy">
+                  <span className="adaptive-kicker"><GraduationCap size={16} /> مساحة الطالب</span>
+                  <h2>خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.</h2>
+                  <p>نظّم وردك، تابع قراءتك، وواصل الحفظ بوتيرتك الخاصة.</p>
+                  <div className="adaptive-actions">
+                    <button className="adaptive-primary" onClick={() => changePage("quran")}><BookOpen size={17} /> ابدأ ورد اليوم</button>
+                    <button className="adaptive-secondary" onClick={() => changePage("activity")}><CalendarDays size={17} /> تابع نشاطك</button>
+                  </div>
+                </div>
+                <div className="adaptive-summary-grid">
+                  <div><strong>{(readingHistory[todayKey()]?.surahs || []).length}</strong><span>سور قرأتها اليوم</span></div>
+                  <div><strong>{memorizedAyahs.length}</strong><span>آيات محفوظة</span></div>
+                  <div><strong>{getActivityStreak()}</strong><span>أيام الاستمرار</span></div>
+                </div>
+              </div>
+            )}
+
+            {profile.id === "hafiz" && (
+              <div className="adaptive-welcome hafiz-welcome">
+                <div className="adaptive-welcome-copy">
+                  <span className="adaptive-kicker"><BookOpen size={16} /> مساحة الحافظ</span>
+                  <h2>المراجعة المنتظمة سبيل تثبيت الحفظ.</h2>
+                  <p>ابدأ بالمراجعات المستحقة، ثم اختبر تثبيت الآيات بالحفظ الذكي.</p>
+                  <div className="adaptive-actions">
+                    <button className="adaptive-primary" onClick={() => changePage("review")}><CalendarDays size={17} /> مراجعة اليوم</button>
+                    <button className="adaptive-secondary" onClick={() => changePage("smart")}><Zap size={17} /> الحفظ الذكي</button>
+                  </div>
+                </div>
+                <div className="adaptive-summary-grid">
+                  <div><strong>{dueReviews.length}</strong><span>مراجعات مستحقة</span></div>
+                  <div><strong>{memorizedAyahs.length}</strong><span>آيات محفوظة</span></div>
+                  <div><strong>{smartCompleted}</strong><span>تمارين ذكية مكتملة</span></div>
+                </div>
+              </div>
+            )}
+
+            {profile.id === "teacher" && (
+              <div className="adaptive-welcome teacher-welcome">
+                <div className="adaptive-welcome-copy">
+                  <span className="adaptive-kicker"><Brain size={16} /> مساحة الأستاذ</span>
+                  <h2>رفقة تعليمية تبدأ بالتنظيم والمتابعة.</h2>
+                  <p>هذه نسخة تمهيدية من مساحة الأستاذ. إدارة الطلاب ومجموعاتهم وصلاحياتهم غير مفعّلة بعد.</p>
+                  <div className="adaptive-actions">
+                    <button className="adaptive-primary" onClick={() => changePage("quran")}><BookOpen size={17} /> تصفح القرآن</button>
+                    <button className="adaptive-secondary" onClick={() => changePage("journal")}><PenLine size={17} /> مساحة التأمل</button>
+                  </div>
+                </div>
+                <div className="teacher-preview-note">
+                  <Brain size={31} />
+                  <strong>معاينة مساحة الأستاذ</strong>
+                  <span>ستُضاف إدارة المتعلمين بعد إعداد قاعدة البيانات ونظام الصلاحيات.</span>
+                </div>
+              </div>
+            )}
+
             <div className="hero">
               <div className="hero-content">
                 <span className="hero-kicker">
@@ -2843,6 +2943,66 @@ function completeScheduledReview(isDifficult = false) {
                 إعادة السورة من البداية
               </button>
             </div>
+          </section>
+        )}
+
+        {/* CHILD RELIGIOUS GAMES */}
+        {active === "games" && profile.id === "child" && (
+          <section className="page-content feature-page child-games-page">
+            <div className="page-title-row">
+              <div><span className="section-kicker">نتعلم ونستمتع معًا</span><h2>ألعابي الدينية 🎮</h2><p>اختر لعبة، تعلّم معلومة جديدة، واجمع نقاطًا تشجّعك على الاستمرار.</p></div>
+              <div className="memorize-title-icon"><Gift size={27} /></div>
+            </div>
+            <div className="child-games-points"><span>⭐</span><strong>{childGamePoints}</strong><small>نقطة جمعتها من الألعاب</small></div>
+
+            <article className="child-game-panel">
+              <div className="child-game-heading"><span>🏆</span><div><h3>مسابقة دينية</h3><p>أجب عن الأسئلة واجمع 5 نقاط عن كل إجابة صحيحة.</p></div></div>
+              {!quizFinished ? (
+                <>
+                  <div className="child-game-progress">السؤال {quizIndex + 1} من {childQuizQuestions.length}</div>
+                  <h4 className="child-quiz-question">{childQuizQuestions[quizIndex].question}</h4>
+                  <div className="child-quiz-options">
+                    {childQuizQuestions[quizIndex].options.map((option) => (
+                      <button key={option} disabled={Boolean(quizAnswer)} className={quizAnswer === option ? (option === childQuizQuestions[quizIndex].answer ? "correct" : "incorrect") : ""} onClick={() => { setQuizAnswer(option); if (option === childQuizQuestions[quizIndex].answer) { setQuizScore((score) => score + 1); setChildGamePoints((points) => points + 5); } }}>
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                  {quizAnswer && <div className={`child-game-feedback ${quizAnswer === childQuizQuestions[quizIndex].answer ? "is-correct" : "is-wrong"}`}>
+                    {quizAnswer === childQuizQuestions[quizIndex].answer ? "أحسنت! إجابة صحيحة ⭐" : "حاول مرة أخرى في السؤال القادم."}
+                    <p>{childQuizQuestions[quizIndex].explanation}</p>
+                    <button onClick={() => { if (quizIndex === childQuizQuestions.length - 1) setQuizFinished(true); else setQuizIndex((index) => index + 1); setQuizAnswer(""); }}> {quizIndex === childQuizQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي"} <ArrowRight size={15} /></button>
+                  </div>}
+                </>
+              ) : (
+                <div className="child-game-result"><span>🎉</span><h4>أكملت المسابقة!</h4><p>أجبت إجابة صحيحة عن {quizScore} من {childQuizQuestions.length} أسئلة.</p><button onClick={() => { setQuizIndex(0); setQuizAnswer(""); setQuizScore(0); setQuizFinished(false); }}>العب من جديد <RotateCcw size={15} /></button></div>
+              )}
+            </article>
+
+            <article className="child-game-panel">
+              <div className="child-game-heading"><span>🧩</span><div><h3>رتّب خطوات الوضوء</h3><p>استخدم السهمين لتحريك الخطوات، ثم تحقق من ترتيبك.</p></div></div>
+              <div className="wudu-order-list">
+                {wuduOrder.map((step, index) => (
+                  <div className="wudu-order-item" key={step}><b>{index + 1}</b><span>{step}</span><div>
+                    <button aria-label="تحريك للأعلى" disabled={index === 0 || wuduChecked} onClick={() => setWuduOrder((items) => { const next = [...items]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next; })}>↑</button>
+                    <button aria-label="تحريك للأسفل" disabled={index === wuduOrder.length - 1 || wuduChecked} onClick={() => setWuduOrder((items) => { const next = [...items]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; return next; })}>↓</button>
+                  </div></div>
+                ))}
+              </div>
+              {wuduChecked ? <div className={`child-game-feedback ${wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) ? "is-correct" : "is-wrong"}`}>
+                {wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) ? "ممتاز! رتّبت الخطوات كما ينبغي ⭐" : "ليس تمامًا. راجع الترتيب وحاول مرة أخرى."}
+                {wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) && <button onClick={() => { setWuduChecked(false); }}>متابعة</button>}
+                {!wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) && <button onClick={() => setWuduChecked(false)}>حاول مجددًا</button>}
+              </div> : <button className="child-game-action" onClick={() => { setWuduChecked(true); if (!wuduRewarded && wuduOrder.every((step, index) => step === wuduStepsCorrect[index])) { setChildGamePoints((points) => points + 10); setWuduRewarded(true); } }}>تحقق من الترتيب</button>}
+              <small className="child-game-note">ترتيب تعليمي مبسّط للوضوء؛ قد تختلف بعض التفاصيل الفقهية بين المذاهب.</small>
+            </article>
+
+            <article className="child-game-panel">
+              <div className="child-game-heading"><span>📖</span><div><h3>قصص الأنبياء</h3><p>اقرأ قصة قصيرة واكتشف القيمة الجميلة التي نتعلمها منها.</p></div></div>
+              {!selectedStory || selectedStory === "list" ? (
+                <div className="child-story-list">{prophetStories.map((story) => <button key={story.id} onClick={() => setSelectedStory(story.id)}><span>{story.emoji}</span><strong>{story.title}</strong><ArrowRight size={16} /></button>)}</div>
+              ) : (() => { const story = prophetStories.find((item) => item.id === selectedStory); return story ? <div className="child-story-content"><span>{story.emoji}</span><h4>{story.title}</h4><p>{story.text}</p><div><strong>ماذا نتعلم؟</strong><p>{story.lesson}</p></div><button onClick={() => setSelectedStory("list")}>العودة إلى القصص</button></div> : null; })()}
+            </article>
           </section>
         )}
 
