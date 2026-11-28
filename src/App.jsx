@@ -37,6 +37,7 @@ const menu = [
   { id: "challenge", label: "تحدي التطبيق", icon: Gift },
   { id: "journal", label: "بصمتي القرآنية", icon: PenLine },
   { id: "journey", label: "خريطة رحلتي", icon: Map },
+  { id: "games", label: "ألعابي الدينية", icon: Gift },
 ];
 
 const reciters = [
@@ -226,6 +227,30 @@ const dailyChallenges = [
   { title: "العفو", description: "اترك جدالًا لا فائدة منه، أو سامح في أمر تستطيع تجاوزه.", value: "العفو" },
 ];
 
+const childQuizQuestions = [
+  { question: "ما اسم الكتاب الذي أنزله الله على النبي محمد ﷺ؟", options: ["التوراة", "القرآن الكريم", "الإنجيل"], answer: "القرآن الكريم", explanation: "القرآن الكريم هو كتاب الله الذي أُنزل على النبي محمد ﷺ." },
+  { question: "كم عدد الصلوات المفروضة في اليوم والليلة؟", options: ["ثلاث صلوات", "خمس صلوات", "سبع صلوات"], answer: "خمس صلوات", explanation: "الصلوات المفروضة خمس في اليوم والليلة." },
+  { question: "من هو النبي الذي ابتلعه الحوت؟", options: ["يونس عليه السلام", "موسى عليه السلام", "يوسف عليه السلام"], answer: "يونس عليه السلام", explanation: "يونس عليه السلام التقمه الحوت، فدعا ربه فاستجاب له." },
+  { question: "ما أول سورة في المصحف؟", options: ["سورة البقرة", "سورة الفاتحة", "سورة الإخلاص"], answer: "سورة الفاتحة", explanation: "سورة الفاتحة هي أول سورة في ترتيب المصحف." },
+  { question: "إلى أي جهة يتجه المسلمون في الصلاة؟", options: ["نحو الكعبة", "نحو المسجد الأقصى دائمًا", "نحو الشرق دائمًا"], answer: "نحو الكعبة", explanation: "قبلة المسلمين هي الكعبة المشرفة في مكة المكرمة." },
+];
+
+const wuduStepsCorrect = [
+  "النية والتسمية",
+  "غسل الكفين",
+  "المضمضة والاستنشاق",
+  "غسل الوجه",
+  "غسل اليدين إلى المرفقين",
+  "مسح الرأس والأذنين",
+  "غسل الرجلين إلى الكعبين",
+];
+
+const prophetStories = [
+  { id: "nuh", title: "النبي نوح عليه السلام", emoji: "🚢", text: "دعا نوح عليه السلام قومه إلى عبادة الله، وصبر على دعوتهم زمنًا طويلًا. وأمره الله أن يصنع السفينة، فكانت النجاة لمن آمن معه.", lesson: "نتعلم الصبر والثبات، وألا نيأس من فعل الخير." },
+  { id: "yusuf", title: "النبي يوسف عليه السلام", emoji: "🌙", text: "مرّ يوسف عليه السلام بابتلاءات كثيرة، ثم أكرمه الله ومكّنه في الأرض. وعندما اجتمع بأهله، قابل إساءتهم بالعفو والإحسان.", lesson: "نتعلم الصبر والعفة والعفو عند المقدرة." },
+  { id: "yunus", title: "النبي يونس عليه السلام", emoji: "🌊", text: "دعا يونس عليه السلام ربّه وهو في الظلمات، فاستجاب الله له ونجّاه من الغم.", lesson: "نتعلم الرجوع إلى الله والدعاء وعدم فقدان الأمل." },
+];
+
 function App() {
  const [profile, setProfile] = useState(() => {
   const savedProfile = readStorage("hifdhi-learning-profile", null);
@@ -363,6 +388,20 @@ const [showReviewAnswer, setShowReviewAnswer] = useState(false);
   const [journalVerse, setJournalVerse] = useState("");
   const [journalLearning, setJournalLearning] = useState("");
   const [journalAction, setJournalAction] = useState("");
+  const [childGamePoints, setChildGamePoints] = useState(() => readStorage("hifdhi-child-game-points", 0));
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizAnswer, setQuizAnswer] = useState("");
+  const [quizScore, setQuizScore] = useState(0);
+  const [quizFinished, setQuizFinished] = useState(false);
+  const [wuduOrder, setWuduOrder] = useState(["غسل الوجه", "غسل الكفين", "النية والتسمية", "غسل اليدين إلى المرفقين", "المضمضة والاستنشاق", "غسل الرجلين إلى الكعبين", "مسح الرأس والأذنين"]);
+  const [wuduChecked, setWuduChecked] = useState(false);
+  const [wuduRewarded, setWuduRewarded] = useState(false);
+  const [selectedStory, setSelectedStory] = useState(null);
+
+  useEffect(() => {
+    localStorage.setItem("hifdhi-child-game-points", JSON.stringify(childGamePoints));
+  }, [childGamePoints]);
+
 
   const todayChallenge = dailyChallenges[Math.floor(new Date().setHours(0,0,0,0) / 86400000) % dailyChallenges.length];
   const todayDailyVerse = dailyVerses[Math.floor(new Date().setHours(0,0,0,0) / 86400000) % dailyVerses.length];
@@ -1441,7 +1480,7 @@ function completeScheduledReview(isDifficult = false) {
         <div className="sidebar-label">القائمة الرئيسية</div>
 
         <nav className="nav-list">
-          {menu.map((item) => {
+          {menu.filter((item) => item.id !== "games" || profile.id === "child").map((item) => {
             const Icon = item.icon;
 
             return (
@@ -2919,6 +2958,66 @@ function completeScheduledReview(isDifficult = false) {
                 إعادة السورة من البداية
               </button>
             </div>
+          </section>
+        )}
+
+        {/* CHILD RELIGIOUS GAMES */}
+        {active === "games" && profile.id === "child" && (
+          <section className="page-content feature-page child-games-page">
+            <div className="page-title-row">
+              <div><span className="section-kicker">نتعلم ونستمتع معًا</span><h2>ألعابي الدينية 🎮</h2><p>اختر لعبة، تعلّم معلومة جديدة، واجمع نقاطًا تشجّعك على الاستمرار.</p></div>
+              <div className="memorize-title-icon"><Gift size={27} /></div>
+            </div>
+            <div className="child-games-points"><span>⭐</span><strong>{childGamePoints}</strong><small>نقطة جمعتها من الألعاب</small></div>
+
+            <article className="child-game-panel">
+              <div className="child-game-heading"><span>🏆</span><div><h3>مسابقة دينية</h3><p>أجب عن الأسئلة واجمع 5 نقاط عن كل إجابة صحيحة.</p></div></div>
+              {!quizFinished ? (
+                <>
+                  <div className="child-game-progress">السؤال {quizIndex + 1} من {childQuizQuestions.length}</div>
+                  <h4 className="child-quiz-question">{childQuizQuestions[quizIndex].question}</h4>
+                  <div className="child-quiz-options">
+                    {childQuizQuestions[quizIndex].options.map((option) => (
+                      <button key={option} disabled={Boolean(quizAnswer)} className={quizAnswer === option ? (option === childQuizQuestions[quizIndex].answer ? "correct" : "incorrect") : ""} onClick={() => { setQuizAnswer(option); if (option === childQuizQuestions[quizIndex].answer) { setQuizScore((score) => score + 1); setChildGamePoints((points) => points + 5); } }}>
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                  {quizAnswer && <div className={`child-game-feedback ${quizAnswer === childQuizQuestions[quizIndex].answer ? "is-correct" : "is-wrong"}`}>
+                    {quizAnswer === childQuizQuestions[quizIndex].answer ? "أحسنت! إجابة صحيحة ⭐" : "حاول مرة أخرى في السؤال القادم."}
+                    <p>{childQuizQuestions[quizIndex].explanation}</p>
+                    <button onClick={() => { if (quizIndex === childQuizQuestions.length - 1) setQuizFinished(true); else setQuizIndex((index) => index + 1); setQuizAnswer(""); }}> {quizIndex === childQuizQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي"} <ArrowRight size={15} /></button>
+                  </div>}
+                </>
+              ) : (
+                <div className="child-game-result"><span>🎉</span><h4>أكملت المسابقة!</h4><p>أجبت إجابة صحيحة عن {quizScore} من {childQuizQuestions.length} أسئلة.</p><button onClick={() => { setQuizIndex(0); setQuizAnswer(""); setQuizScore(0); setQuizFinished(false); }}>العب من جديد <RotateCcw size={15} /></button></div>
+              )}
+            </article>
+
+            <article className="child-game-panel">
+              <div className="child-game-heading"><span>🧩</span><div><h3>رتّب خطوات الوضوء</h3><p>استخدم السهمين لتحريك الخطوات، ثم تحقق من ترتيبك.</p></div></div>
+              <div className="wudu-order-list">
+                {wuduOrder.map((step, index) => (
+                  <div className="wudu-order-item" key={step}><b>{index + 1}</b><span>{step}</span><div>
+                    <button aria-label="تحريك للأعلى" disabled={index === 0 || wuduChecked} onClick={() => setWuduOrder((items) => { const next = [...items]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next; })}>↑</button>
+                    <button aria-label="تحريك للأسفل" disabled={index === wuduOrder.length - 1 || wuduChecked} onClick={() => setWuduOrder((items) => { const next = [...items]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; return next; })}>↓</button>
+                  </div></div>
+                ))}
+              </div>
+              {wuduChecked ? <div className={`child-game-feedback ${wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) ? "is-correct" : "is-wrong"}`}>
+                {wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) ? "ممتاز! رتّبت الخطوات كما ينبغي ⭐" : "ليس تمامًا. راجع الترتيب وحاول مرة أخرى."}
+                {wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) && <button onClick={() => { setWuduChecked(false); }}>متابعة</button>}
+                {!wuduOrder.every((step, index) => step === wuduStepsCorrect[index]) && <button onClick={() => setWuduChecked(false)}>حاول مجددًا</button>}
+              </div> : <button className="child-game-action" onClick={() => { setWuduChecked(true); if (!wuduRewarded && wuduOrder.every((step, index) => step === wuduStepsCorrect[index])) { setChildGamePoints((points) => points + 10); setWuduRewarded(true); } }}>تحقق من الترتيب</button>}
+              <small className="child-game-note">ترتيب تعليمي مبسّط للوضوء؛ قد تختلف بعض التفاصيل الفقهية بين المذاهب.</small>
+            </article>
+
+            <article className="child-game-panel">
+              <div className="child-game-heading"><span>📖</span><div><h3>قصص الأنبياء</h3><p>اقرأ قصة قصيرة واكتشف القيمة الجميلة التي نتعلمها منها.</p></div></div>
+              {!selectedStory || selectedStory === "list" ? (
+                <div className="child-story-list">{prophetStories.map((story) => <button key={story.id} onClick={() => setSelectedStory(story.id)}><span>{story.emoji}</span><strong>{story.title}</strong><ArrowRight size={16} /></button>)}</div>
+              ) : (() => { const story = prophetStories.find((item) => item.id === selectedStory); return story ? <div className="child-story-content"><span>{story.emoji}</span><h4>{story.title}</h4><p>{story.text}</p><div><strong>ماذا نتعلم؟</strong><p>{story.lesson}</p></div><button onClick={() => setSelectedStory("list")}>العودة إلى القصص</button></div> : null; })()}
+            </article>
           </section>
         )}
 
