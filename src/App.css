@@ -3917,3 +3917,12 @@ button:focus-visible, input:focus-visible {
     padding: 20px;
   }
 }
+.student-welcome {
+  background-image:
+    linear-gradient(rgba(10, 18, 38, 0.55), rgba(10, 18, 38, 0.75)),
+    url("/images/student-background.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
