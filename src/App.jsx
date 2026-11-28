@@ -334,7 +334,25 @@ const [showReviewAnswer, setShowReviewAnswer] = useState(false);
   const [readingHistory, setReadingHistory] = useState(
     () => readStorage("hifdhi-history", {})
   );
+// Student dashboard: last reading and daily target
+const [lastRead, setLastRead] = useState(() =>
+  readStorage("hifdhi-last-read", null)
+);
 
+const [studentDailyTarget, setStudentDailyTarget] = useState(() =>
+  readStorage("hifdhi-student-daily-target", 3)
+);
+
+useEffect(() => {
+  localStorage.setItem("hifdhi-last-read", JSON.stringify(lastRead));
+}, [lastRead]);
+
+useEffect(() => {
+  localStorage.setItem(
+    "hifdhi-student-daily-target",
+    JSON.stringify(studentDailyTarget)
+  );
+}, [studentDailyTarget]);
   // Memorization practice
   const [practiceSurah, setPracticeSurah] = useState("");
   const [practiceIndex, setPracticeIndex] = useState(0);
@@ -791,11 +809,15 @@ useEffect(() => {
     );
   }
 
-  async function openSurah(surah) {
-    const number = getSurahNumber(surah);
+async function openSurah(surah, startAyah = 1) {
+      const number = getSurahNumber(surah);
     if (!number) return;
 
     setSelectedSurah(surah);
+    setLastRead({
+  surahNumber: getSurahNumber(surah),
+  ayahNumber: Number(startAyah) || 1
+});
     setActive("quran");
     setAyahs([]);
     setLoading(true);
@@ -1688,7 +1710,140 @@ function completeScheduledReview(isDifficult = false) {
                 </div>
               </div>
             )}
+{profile.id === "student" && (
+  <div className="student-tools-grid">
 
+    {/* Continue reading */}
+    <article className="student-tool-card">
+      <div className="student-tool-heading">
+        <span className="student-tool-icon">
+          <BookOpen size={19} />
+        </span>
+        <div>
+          <small>متابعة القراءة</small>
+          <h3>واصل من حيث توقفت</h3>
+        </div>
+      </div>
+
+      {lastRead ? (
+        <>
+          <p className="student-resume-detail">
+            آخر سورة قرأتها:
+            <strong>
+              {surahs.find(
+                item => getSurahNumber(item) === Number(lastRead.surahNumber)
+              )
+                ? getSurahName(surahs.find(
+                    item => getSurahNumber(item) === Number(lastRead.surahNumber)
+                  ))
+                : `السورة رقم ${lastRead.surahNumber}`}
+            </strong>
+            <span> · الآية {Number(lastRead.ayahNumber).toLocaleString("ar")}</span>
+          </p>
+
+          <button
+            className="student-tool-button"
+            onClick={() => {
+              const resumeSurah = surahs.find(
+                item => getSurahNumber(item) === Number(lastRead.surahNumber)
+              );
+              if (resumeSurah) {
+                openSurah(resumeSurah, lastRead.ayahNumber);
+              } else {
+                changePage("quran");
+              }
+            }}
+          >
+            <Play size={15} /> واصل القراءة
+          </button>
+        </>
+      ) : (
+        <>
+          <p className="student-resume-detail">
+            لم تبدأ القراءة بعد. اختر سورة لتُحفظ هنا تلقائيًا.
+          </p>
+          <button
+            className="student-tool-button"
+            onClick={() => changePage("quran")}
+          >
+            <BookOpen size={15} /> ابدأ أول قراءة
+          </button>
+        </>
+      )}
+    </article>
+
+    {/* Daily goal */}
+    <article className="student-tool-card">
+      <div className="student-tool-heading">
+        <span className="student-tool-icon goal-icon">
+          <Target size={19} />
+        </span>
+        <div>
+          <small>تنظيم يومك</small>
+          <h3>برنامج اليوم</h3>
+        </div>
+      </div>
+
+      <div className="student-goal-edit">
+        <label htmlFor="student-daily-target">
+          هدفي اليوم: قراءة
+        </label>
+        <input
+          id="student-daily-target"
+          type="number"
+          min="1"
+          max="20"
+          value={studentDailyTarget}
+          onChange={event =>
+            setStudentDailyTarget(
+              Math.max(1, Math.min(20, Number(event.target.value) || 1))
+            )
+          }
+        />
+        <span>سورة</span>
+      </div>
+
+      <div className="student-goal-progress-row">
+        <span>
+          {(readingHistory[todayKey()]?.surahs || []).length}
+          {" "}من{" "}{studentDailyTarget} سور
+        </span>
+        <strong>
+          {Math.min(
+            100,
+            Math.round(
+              ((readingHistory[todayKey()]?.surahs || []).length /
+                Math.max(1, studentDailyTarget)) * 100
+            )
+          )}%
+        </strong>
+      </div>
+
+      <div className="student-goal-track">
+        <span
+          style={{
+            width: `${Math.min(
+              100,
+              ((readingHistory[todayKey()]?.surahs || []).length /
+                Math.max(1, studentDailyTarget)) * 100
+            )}%`
+          }}
+        />
+      </div>
+
+      <p className="student-goal-note">
+        {(readingHistory[todayKey()]?.surahs || []).length >= studentDailyTarget
+          ? "أحسنت! حققت هدفك اليوم، تقبّل الله منك."
+          : `باقي لك ${Math.max(
+              0,
+              studentDailyTarget -
+                (readingHistory[todayKey()]?.surahs || []).length
+            )} سورة لإكمال هدفك.`}
+      </p>
+    </article>
+
+  </div>
+)}
             {profile.id === "hafiz" && (
               <div className="adaptive-welcome hafiz-welcome">
                 <div className="adaptive-welcome-copy">
@@ -2013,7 +2168,17 @@ function completeScheduledReview(isDifficult = false) {
                         );
 
                         return (
-                          <span className="ayah-inline" key={ayahNumber}>
+                          <span
+  className="ayah-inline"
+  id={`ayah-${getSurahNumber(selectedSurah)}-${ayahNumber}`}
+  key={ayahNumber}
+  onClick={() =>
+    setLastRead({
+      surahNumber: getSurahNumber(selectedSurah),
+      ayahNumber
+    })
+  }
+>
                             <span className="ayah-text">
                               {getAyahText(ayah)}
                             </span>
