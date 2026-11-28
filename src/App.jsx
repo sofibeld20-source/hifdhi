@@ -252,20 +252,9 @@ const prophetStories = [
 ];
 
 function App() {
- const [profile, setProfile] = useState(() => {
-  const savedProfile = readStorage("hifdhi-learning-profile", null);
-
-  if (!savedProfile) return null;
-
-  const originalProfile = learningProfiles.find(
-    (item) => item.id === savedProfile.id
-  );
-
-  return originalProfile
-    ? { ...originalProfile, ...savedProfile, icon: originalProfile.icon }
-    : null;
-});
+ const [profile, setProfile] = useState(null);
   const [active, setActive] = useState("home");
+  const pageHistory = useRef([]);
   const [authOpen, setAuthOpen] = useState(false);
 const [authEmail, setAuthEmail] = useState("");
 const [authPassword, setAuthPassword] = useState("");
@@ -1342,11 +1331,27 @@ function completeScheduledReview(isDifficult = false) {
   );
 
   function changePage(page) {
+    if (active !== page) {
+      pageHistory.current.push(active);
+    }
     setActive(page);
     setMobileMenu(false);
     setSearch("");
     setApiError("");
     setOfflineMessage("");
+  }
+
+  function goBackPage() {
+    const previousPage = pageHistory.current.pop();
+    if (previousPage) {
+      setActive(previousPage);
+      setMobileMenu(false);
+      setSearch("");
+      setApiError("");
+      setOfflineMessage("");
+    } else {
+      setActive("home");
+    }
   }
 
   const smartSurahName =
@@ -1364,6 +1369,8 @@ function completeScheduledReview(isDifficult = false) {
   if (!originalProfile) return;
 
   setProfile(originalProfile);
+  setActive("home");
+  pageHistory.current = [];
 
   localStorage.setItem(
     "hifdhi-learning-profile",
@@ -1457,6 +1464,7 @@ function completeScheduledReview(isDifficult = false) {
           className="profile-switch-button"
           onClick={() => {
             setProfile(null);
+            pageHistory.current = [];
             localStorage.removeItem("hifdhi-learning-profile");
             setMobileMenu(false);
           }}
@@ -1517,6 +1525,15 @@ function completeScheduledReview(isDifficult = false) {
       <main className="main">
         <header className="topbar">
           <div className="topbar-start">
+            <button
+              type="button"
+              className="page-back-button"
+              onClick={goBackPage}
+              aria-label="العودة إلى الصفحة السابقة"
+              title="العودة إلى الصفحة السابقة"
+            >
+              <ArrowRight size={19} />
+            </button>
             <button
               className="menu-toggle"
               onClick={() => setMobileMenu(true)}
@@ -1645,7 +1662,7 @@ function completeScheduledReview(isDifficult = false) {
             <div className="child-quick-actions child-quick-v2">
               <button onClick={() => changePage("quran")}><span>📖</span><strong>القرآن الكريم</strong></button>
               <button onClick={() => changePage("memorize")}><span>🧠</span><strong>وقت الحفظ</strong></button>
-              <button onClick={() => changePage("challenge")}><span>🎮</span><strong>ألعابي الدينية</strong></button>
+              <button onClick={() => changePage("games")}><span>🎮</span><strong>ألعابي الدينية</strong></button>
               <button onClick={() => changePage("activity")}><span>🗺️</span><strong>رحلتي القرآنية</strong></button>
             </div>
           </section>

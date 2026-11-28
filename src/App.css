@@ -2281,7 +2281,7 @@ button:focus-visible, input:focus-visible {
   .journey-count { display: none; }
 }
 
-/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â¨Ã˜Â·Ã˜Â§Ã™â€šÃ˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â³Ã™Ë†Ã˜Â± Ã™Ë†Ã˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â±Ã™â€¡Ã˜Â§ */
+/* ØªØ­Ø³ÙŠÙ† Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø³ÙˆØ± ÙˆØ£Ø²Ø±Ø§Ø±Ù‡Ø§ */
 .surah-card {
   display: flex;
   align-items: stretch;
@@ -2331,7 +2331,7 @@ button:focus-visible, input:focus-visible {
   cursor: default;
 }
 
-/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â§Ã™â€žÃ™â€¦Ã™Å Ã˜Â²Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â© */
+/* ØªØ­Ø³ÙŠÙ† Ø§Ù„Ù…ÙŠØ²Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© */
 .daily-card {
   margin-top: 15px;
 }
@@ -2674,7 +2674,7 @@ button:focus-visible, input:focus-visible {
 
 
 /* =========================================
-   HIFDHI ADAPTIVE Ã¢â‚¬â€ PROFILE SELECTION
+   HIFDHI ADAPTIVE â€” PROFILE SELECTION
 ========================================= */
 
 .profile-onboarding {
@@ -3172,7 +3172,7 @@ button:focus-visible, input:focus-visible {
     url("/images/hifdhi-bg.png") center / cover no-repeat;
 }
 
-/* HIFDHI Adaptive Ã¢â‚¬â€ dedicated dashboards for each learning profile */
+/* HIFDHI Adaptive â€” dedicated dashboards for each learning profile */
 .adaptive-dashboard { padding-bottom: 36px; }
 .adaptive-welcome {
   display: flex; align-items: center; justify-content: space-between; gap: 28px;
@@ -3299,7 +3299,7 @@ button:focus-visible, input:focus-visible {
     linear-gradient(115deg,#142b66 0%,#273b91 54%,#4c459b 100%);
   box-shadow:0 18px 40px rgba(7,15,48,.24);
 }
-.child-hero-v2:before,.child-hero-v2:after {content:"âœ¦  Â·  âœ§     Â·      âœ¦";position:absolute;color:#ffe19a;letter-spacing:18px;opacity:.8;pointer-events:none}
+.child-hero-v2:before,.child-hero-v2:after {content:"✦  ·  ✧     ·      ✦";position:absolute;color:#ffe19a;letter-spacing:18px;opacity:.8;pointer-events:none}
 .child-hero-v2:before{top:18px;left:25px}.child-hero-v2:after{bottom:20px;left:35%;font-size:20px}
 .child-hero-copy{position:relative;z-index:2;max-width:560px}
 .child-hero-v2 h2{font-size:clamp(27px,3.3vw,43px);line-height:1.45;color:#fff;margin:14px 0}
@@ -3342,3 +3342,52 @@ button:focus-visible, input:focus-visible {
 .child-quick-v2 button>span{font-size:39px}.child-quick-v2 strong{font-size:13px}
 @media(max-width:900px){.child-hero-v2{grid-template-columns:minmax(0,1fr) 180px}.child-hero-illustration{opacity:.55;left:25%;width:40%}.child-quick-v2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.child-hero-v2{grid-template-columns:1fr;padding:23px;min-height:0}.child-hero-illustration{opacity:.18;left:15%;width:70%;height:100%}.child-star-panel{max-width:none;display:grid;grid-template-columns:auto auto 1fr;justify-items:center;padding:13px}.child-star-panel .star-big{font-size:30px}.child-star-panel strong{font-size:27px}.child-star-panel .child-reward-track,.child-star-panel small{grid-column:1/-1}.child-main-grid{grid-template-columns:1fr}.child-achievement-medals span{font-size:34px}.child-quick-v2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Child mode: dreamy night-sky backdrop and in-app previous-page control */
+.page-back-button {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border, rgba(255,255,255,.14));
+  border-radius: 13px;
+  color: var(--text, #edf2ff);
+  background: rgba(255,255,255,.07);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.page-back-button:hover {
+  transform: translateX(2px);
+  background: rgba(255,255,255,.14);
+}
+.page-back-button svg {
+  transform: rotate(180deg);
+}
+.app[data-theme="child"] .main {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(105, 135, 255, .22), transparent 32%),
+    radial-gradient(ellipse at 88% 78%, rgba(183, 111, 220, .20), transparent 34%),
+    radial-gradient(circle at 50% 18%, rgba(255, 211, 111, .08) 1px, transparent 2px),
+    linear-gradient(145deg, #101d48 0%, #1d3270 48%, #34306f 100%);
+  background-size: auto, auto, 42px 42px, auto;
+}
+.app[data-theme="child"] .topbar {
+  background: rgba(15, 28, 69, .54);
+  border-bottom-color: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(14px);
+}
+.app[data-theme="child"] .page-back-button {
+  color: #ffe6a6;
+  border-color: rgba(255, 218, 139, .28);
+  background: rgba(255, 220, 148, .10);
+}
+.app[data-theme="child"] .child-games-page .child-game-panel {
+  border-color: rgba(255, 218, 139, .25);
+  box-shadow: 0 16px 36px rgba(7, 14, 45, .20);
+}
+.app[data-theme="child"] .child-games-page .child-game-heading > span {
+  filter: drop-shadow(0 4px 8px rgba(255, 211, 111, .22));
+}
