@@ -3285,36 +3285,3 @@ button:focus-visible, input:focus-visible {
   .child-quiz-options { grid-template-columns: 1fr; }
   .child-game-panel { padding: 17px; }
 }
-
-
-/* Student planning and Hafiz review panels — isolated from Quran data. */
-.student-planner-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:16px; margin:0 0 22px; }
-.student-plan-card, .hafiz-review-panel { min-width:0; padding:20px; border:1px solid rgba(123,177,226,.23); border-radius:17px; background:linear-gradient(145deg,rgba(25,48,76,.94),rgba(15,29,49,.96)); }
-.student-plan-heading { display:flex; align-items:center; gap:11px; margin-bottom:15px; }
-.student-plan-heading > span { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:rgba(123,177,226,.13); font-size:21px; }
-.student-plan-heading small { color:#91bde5; font-size:10px; }
-.student-plan-heading h3 { margin:3px 0 0; color:#eef5ff; font-size:15px; }
-.student-target-label { display:block; margin:8px 0; color:#afc0d5; font-size:10px; }
-.student-plan-card input { min-width:0; width:100%; padding:9px 11px; color:#edf4ff; border:1px solid rgba(157,190,224,.2); border-radius:9px; outline:none; background:rgba(5,15,28,.35); font:inherit; font-size:11px; }
-.student-plan-card input:focus { border-color:#83b8e7; }
-.student-goal-track { height:8px; margin-top:15px; overflow:hidden; border-radius:20px; background:rgba(157,190,224,.13); }
-.student-goal-track span { display:block; height:100%; border-radius:20px; background:linear-gradient(90deg,#6ca8dd,#a5d2f5); transition:width .2s ease; }
-.student-plan-card > p { color:#9fb2ca; font-size:10px; }
-.student-plan-card > button { margin-top:7px; }
-.student-week-list { display:grid; gap:7px; }
-.student-week-list label { display:grid; grid-template-columns:62px minmax(0,1fr); align-items:center; gap:9px; }
-.student-week-list label strong { color:#a9c8e5; font-size:10px; }
-.student-week-list input { padding:7px 9px; }
-.hafiz-review-panel { margin:0 0 22px; border-color:rgba(105,185,139,.25); background:linear-gradient(145deg,rgba(22,65,52,.88),rgba(13,38,33,.96)); }
-.hafiz-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
-.hafiz-panel-heading > div > span { color:#9bd4b5; font-size:10px; }
-.hafiz-panel-heading h3 { margin:4px 0 0; color:#eff9f2; font-size:16px; }
-.hafiz-due-count { padding:7px 10px; color:#bde6ce; border:1px solid rgba(105,185,139,.25); border-radius:9px; background:rgba(105,185,139,.1); font-size:10px; }
-.hafiz-due-list { display:grid; gap:7px; }
-.hafiz-due-list button { display:flex; align-items:center; gap:10px; min-width:0; padding:10px; color:#e5f3e9; text-align:right; border:1px solid rgba(150,210,172,.13); border-radius:10px; background:rgba(4,25,19,.22); cursor:pointer; }
-.hafiz-due-list button > span { display:grid; place-items:center; width:30px; height:30px; flex:0 0 auto; color:#a9dfbd; border-radius:8px; background:rgba(105,185,139,.13); }
-.hafiz-due-list button strong { flex:1; font-size:11px; }
-.hafiz-due-list button small { color:#a4c6b0; font-size:10px; }
-.hafiz-empty-note { color:#b3cdbb; font-size:11px; line-height:1.8; }
-.hafiz-panel-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-@media(max-width:760px) { .student-planner-grid { grid-template-columns:1fr; } }
