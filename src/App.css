@@ -3926,3 +3926,143 @@ button:focus-visible, input:focus-visible {
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* ==================================
+   HIFDHI — STUDENT PREMIUM THEME
+================================== */
+
+.app[data-theme="student"] {
+  --theme-accent: #d6b5ff;
+  --theme-accent-bg: rgba(160, 125, 220, .15);
+}
+
+/* Sidebar */
+.app[data-theme="student"] .sidebar {
+  background: linear-gradient(180deg, #211b43 0%, #11172f 100%);
+  border-left-color: rgba(190, 160, 255, .16);
+}
+
+.app[data-theme="student"] .brand-icon {
+  color: #251b43;
+  background: linear-gradient(135deg, #f2d8ff, #a99bea);
+}
+
+.app[data-theme="student"] .nav-item {
+  transition: all .25s ease;
+}
+
+.app[data-theme="student"] .nav-item:hover {
+  color: #fff;
+  background: rgba(183, 151, 255, .12);
+}
+
+.app[data-theme="student"] .nav-item.active {
+  color: #fff;
+  background: linear-gradient(100deg,
+    rgba(157, 120, 226, .27),
+    rgba(32, 191, 174, .10));
+  border-color: rgba(190, 160, 255, .28);
+  box-shadow: inset -3px 0 0 #c6a4ff;
+}
+
+.app[data-theme="student"] .nav-item.active svg {
+  color: #55d8c6;
+}
+
+/* Main welcome */
+.app[data-theme="student"] .student-welcome {
+  border: 1px solid rgba(210, 180, 255, .35);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, .22);
+}
+
+.app[data-theme="student"] .student-welcome h2 {
+  color: #fff;
+}
+
+.app[data-theme="student"] .student-welcome .adaptive-kicker {
+  color: #e1c7ff;
+}
+
+/* Main hero */
+.app[data-theme="student"] .hero {
+  background:
+    radial-gradient(circle at 80% 45%,
+      rgba(32, 191, 174, .19), transparent 28%),
+    linear-gradient(115deg, #49366f, #252348 60%, #17213b);
+  border: 1px solid rgba(193, 164, 255, .23);
+}
+
+/* Statistics */
+.app[data-theme="student"] .stat-card {
+  border: 1px solid rgba(190, 160, 255, .20);
+  background: linear-gradient(145deg,
+    rgba(49, 42, 83, .96),
+    rgba(23, 30, 57, .98));
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.app[data-theme="student"] .stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(32, 191, 174, .55);
+}
+
+.app[data-theme="student"] .stat-number {
+  color: #e4c8ff;
+}
+
+/* Progress */
+.app[data-theme="student"] .progress-card {
+  border: 1px solid rgba(190, 160, 255, .20);
+  background: linear-gradient(135deg,
+    rgba(48, 40, 79, .96),
+    rgba(20, 29, 53, .98));
+}
+
+.app[data-theme="student"] .progress-fill {
+  background: linear-gradient(90deg, #20bfae, #b99af4, #f4c76b);
+}
+
+/* Feature cards */
+.app[data-theme="student"] .feature-card {
+  border: 1px solid rgba(190, 160, 255, .19);
+  background: linear-gradient(145deg,
+    rgba(43, 39, 75, .96),
+    rgba(20, 29, 53, .98));
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.app[data-theme="student"] .feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(32, 191, 174, .48);
+}
+
+.app[data-theme="student"] .feature-icon {
+  color: #d9c2ff;
+  background: rgba(166, 133, 235, .16);
+  border: 1px solid rgba(190, 160, 255, .18);
+}
+
+.app[data-theme="student"] .feature-link {
+  color: #55d8c6;
+}
+
+/* Section headings */
+.app[data-theme="student"] .section-kicker {
+  color: #c8a9ff;
+}
+
+.app[data-theme="student"] .section-heading h3 {
+  color: #f4edff;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .app[data-theme="student"] .student-welcome {
+    padding: 20px;
+  }
+
+  .app[data-theme="student"] .stat-card:hover,
+  .app[data-theme="student"] .feature-card:hover {
+    transform: none;
+  }
+}
