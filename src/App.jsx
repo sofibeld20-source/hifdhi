@@ -397,6 +397,21 @@ const [showReviewAnswer, setShowReviewAnswer] = useState(false);
   const [wuduChecked, setWuduChecked] = useState(false);
   const [wuduRewarded, setWuduRewarded] = useState(false);
   const [selectedStory, setSelectedStory] = useState(null);
+  // Student planning is stored separately from Quran memorization data.
+  const [studentDailyTarget, setStudentDailyTarget] = useState(() => readStorage("hifdhi-student-daily-target", 1));
+  const [studentWeeklyPlan, setStudentWeeklyPlan] = useState(() => readStorage("hifdhi-student-weekly-plan", {
+    "السبت": "قراءة ورد اليوم", "الأحد": "حفظ آيات جديدة", "الإثنين": "مراجعة المحفوظ",
+    "الثلاثاء": "قراءة وتدبر", "الأربعاء": "حفظ آيات جديدة", "الخميس": "مراجعة شاملة", "الجمعة": "ورد خفيف"
+  }));
+  const studentTodaySurahs = (readingHistory[todayKey()]?.surahs || []).length;
+  const studentGoalProgress = Math.min(100, Math.round((studentTodaySurahs / Math.max(1, Number(studentDailyTarget) || 1)) * 100));
+
+  useEffect(() => {
+    localStorage.setItem("hifdhi-student-daily-target", JSON.stringify(studentDailyTarget));
+  }, [studentDailyTarget]);
+  useEffect(() => {
+    localStorage.setItem("hifdhi-student-weekly-plan", JSON.stringify(studentWeeklyPlan));
+  }, [studentWeeklyPlan]);
 
   useEffect(() => {
     localStorage.setItem("hifdhi-child-game-points", JSON.stringify(childGamePoints));
@@ -1687,6 +1702,29 @@ function completeScheduledReview(isDifficult = false) {
               </div>
             )}
 
+            {profile.id === "student" && (
+              <div className="student-planner-grid">
+                <article className="student-plan-card">
+                  <div className="student-plan-heading">
+                    <span>🎯</span><div><small>هدف اليوم</small><h3>وردك اليومي</h3></div>
+                  </div>
+                  <label className="student-target-label" htmlFor="student-daily-target">عدد السور التي تريد قراءتها اليوم</label>
+                  <input id="student-daily-target" type="number" min="1" max="20" value={studentDailyTarget} onChange={(event) => setStudentDailyTarget(Math.max(1, Math.min(20, Number(event.target.value) || 1)))} />
+                  <div className="student-goal-track"><span style={{ width: `${studentGoalProgress}%` }} /></div>
+                  <p>{studentTodaySurahs} من {studentDailyTarget} سورة · {studentGoalProgress}% من هدفك</p>
+                  <button className="adaptive-primary" onClick={() => changePage("quran")}><BookOpen size={16} /> واصل القراءة</button>
+                </article>
+                <article className="student-plan-card student-week-card">
+                  <div className="student-plan-heading"><span>🗓️</span><div><small>تنظيم الأسبوع</small><h3>برنامجي الأسبوعي</h3></div></div>
+                  <div className="student-week-list">
+                    {Object.entries(studentWeeklyPlan).map(([day, task]) => (
+                      <label key={day}><strong>{day}</strong><input value={task} onChange={(event) => setStudentWeeklyPlan((old) => ({ ...old, [day]: event.target.value }))} aria-label={`برنامج ${day}`} /></label>
+                    ))}
+                  </div>
+                </article>
+              </div>
+            )}
+
             {profile.id === "hafiz" && (
               <div className="adaptive-welcome hafiz-welcome">
                 <div className="adaptive-welcome-copy">
@@ -1703,6 +1741,22 @@ function completeScheduledReview(isDifficult = false) {
                   <div><strong>{memorizedAyahs.length}</strong><span>آيات محفوظة</span></div>
                   <div><strong>{smartCompleted}</strong><span>تمارين ذكية مكتملة</span></div>
                 </div>
+              </div>
+            )}
+
+            {profile.id === "hafiz" && (
+              <div className="hafiz-review-panel">
+                <div className="hafiz-panel-heading"><div><span>مراجعة الحفظ</span><h3>ما يحتاج إلى تثبيت اليوم</h3></div><span className="hafiz-due-count">{dueReviews.length} مستحقة</span></div>
+                {dueReviews.length ? (
+                  <div className="hafiz-due-list">
+                    {dueReviews.slice(0, 4).map((item) => (
+                      <button key={item.key} onClick={() => startScheduledReview(item)}>
+                        <span><BookOpen size={16} /></span><strong>سورة {getSurahName(surahs.find((surah) => getSurahNumber(surah) === item.surahNumber) || { number: item.surahNumber, name: `رقم ${item.surahNumber}` })}</strong><small>الآية {item.ayahNumber}</small><ChevronLeft size={16} />
+                      </button>
+                    ))}
+                  </div>
+                ) : <p className="hafiz-empty-note">لا توجد مراجعات مستحقة الآن. أحسنت، حافظ على وردك المنتظم.</p>}
+                <div className="hafiz-panel-actions"><button className="adaptive-primary" onClick={() => changePage("review")}><CalendarDays size={16} /> كل المراجعات</button><button className="adaptive-secondary" onClick={() => changePage("smart")}><Zap size={16} /> تدريب التثبيت</button></div>
               </div>
             )}
 
