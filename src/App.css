@@ -2281,7 +2281,7 @@ button:focus-visible, input:focus-visible {
   .journey-count { display: none; }
 }
 
-/* ØªØ­Ø³ÙŠÙ† Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø³ÙˆØ± ÙˆØ£Ø²Ø±Ø§Ø±Ù‡Ø§ */
+/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â¨Ã˜Â·Ã˜Â§Ã™â€šÃ˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â³Ã™Ë†Ã˜Â± Ã™Ë†Ã˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â±Ã™â€¡Ã˜Â§ */
 .surah-card {
   display: flex;
   align-items: stretch;
@@ -2331,7 +2331,7 @@ button:focus-visible, input:focus-visible {
   cursor: default;
 }
 
-/* ØªØ­Ø³ÙŠÙ† Ø§Ù„Ù…ÙŠØ²Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© */
+/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â§Ã™â€žÃ™â€¦Ã™Å Ã˜Â²Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â© */
 .daily-card {
   margin-top: 15px;
 }
@@ -2674,7 +2674,7 @@ button:focus-visible, input:focus-visible {
 
 
 /* =========================================
-   HIFDHI ADAPTIVE â€” PROFILE SELECTION
+   HIFDHI ADAPTIVE Ã¢â‚¬â€ PROFILE SELECTION
 ========================================= */
 
 .profile-onboarding {
@@ -3172,7 +3172,7 @@ button:focus-visible, input:focus-visible {
     url("/images/hifdhi-bg.png") center / cover no-repeat;
 }
 
-/* HIFDHI Adaptive â€” dedicated dashboards for each learning profile */
+/* HIFDHI Adaptive Ã¢â‚¬â€ dedicated dashboards for each learning profile */
 .adaptive-dashboard { padding-bottom: 36px; }
 .adaptive-welcome {
   display: flex; align-items: center; justify-content: space-between; gap: 28px;
@@ -3299,7 +3299,7 @@ button:focus-visible, input:focus-visible {
     linear-gradient(115deg,#142b66 0%,#273b91 54%,#4c459b 100%);
   box-shadow:0 18px 40px rgba(7,15,48,.24);
 }
-.child-hero-v2:before,.child-hero-v2:after {content:"✦  ·  ✧     ·      ✦";position:absolute;color:#ffe19a;letter-spacing:18px;opacity:.8;pointer-events:none}
+.child-hero-v2:before,.child-hero-v2:after {content:"âœ¦  Â·  âœ§     Â·      âœ¦";position:absolute;color:#ffe19a;letter-spacing:18px;opacity:.8;pointer-events:none}
 .child-hero-v2:before{top:18px;left:25px}.child-hero-v2:after{bottom:20px;left:35%;font-size:20px}
 .child-hero-copy{position:relative;z-index:2;max-width:560px}
 .child-hero-v2 h2{font-size:clamp(27px,3.3vw,43px);line-height:1.45;color:#fff;margin:14px 0}
@@ -3390,4 +3390,236 @@ button:focus-visible, input:focus-visible {
 }
 .app[data-theme="child"] .child-games-page .child-game-heading > span {
   filter: drop-shadow(0 4px 8px rgba(255, 211, 111, .22));
+}
+
+
+/* ================= HIFDHI ALGERIAN WELCOME PAGE ================= */
+/* Place the background image at: public/images/hifdhi-algeria-background.png */
+.profile-onboarding.welcome-page {
+  min-height: 100svh;
+  padding: clamp(24px, 4vh, 48px) clamp(16px, 3vw, 48px);
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(3, 17, 43, .38) 0%, rgba(4, 18, 43, .28) 42%, rgba(3, 15, 35, .56) 100%),
+    url("/images/hifdhi-algeria-background.png") center 48% / cover no-repeat,
+    #071a3b;
+}
+
+.profile-onboarding.welcome-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, transparent 18%, rgba(2, 12, 30, .28) 100%);
+  pointer-events: none;
+}
+
+.profile-onboarding.welcome-page .profile-onboarding-glow {
+  display: none;
+}
+
+.profile-onboarding.welcome-page .profile-onboarding-inner {
+  width: min(100%, 1420px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.profile-onboarding.welcome-page .profile-brand {
+  margin: 0 auto clamp(18px, 3vh, 32px);
+  gap: 12px;
+  text-align: center;
+}
+
+.profile-onboarding.welcome-page .profile-brand-icon {
+  color: #13264a;
+  border: 1px solid rgba(246, 207, 130, .75);
+  background: linear-gradient(145deg, #ffe5a7, #c58b38);
+  box-shadow: 0 5px 24px rgba(0, 0, 0, .22);
+}
+
+.profile-onboarding.welcome-page .profile-brand strong {
+  color: #ffe0a0;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 56px);
+  letter-spacing: .09em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .55);
+}
+
+.profile-onboarding.welcome-page .profile-brand small {
+  color: rgba(255, 244, 220, .88);
+  font-size: 12px;
+}
+
+.profile-onboarding.welcome-page .profile-intro {
+  max-width: 850px;
+  margin: 0 auto clamp(24px, 4vh, 42px);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+}
+
+.profile-onboarding.welcome-page .profile-eyebrow {
+  color: #ffe1a1;
+  border: 1px solid rgba(241, 193, 104, .45);
+  background: rgba(7, 24, 55, .55);
+  backdrop-filter: blur(10px);
+}
+
+.profile-onboarding.welcome-page .profile-intro h1 {
+  color: #fffaf0;
+  font-size: clamp(25px, 3.2vw, 42px);
+  line-height: 1.45;
+}
+
+.profile-onboarding.welcome-page .profile-intro p {
+  color: rgba(255, 247, 231, .9);
+  font-size: clamp(13px, 1.25vw, 17px);
+}
+
+.profile-onboarding.welcome-page .profile-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 22px);
+  align-items: stretch;
+}
+
+.profile-onboarding.welcome-page .profile-choice {
+  min-height: clamp(245px, 29vh, 330px);
+  padding: clamp(16px, 1.8vw, 25px);
+  border-width: 1.5px;
+  border-radius: 25px;
+  background: linear-gradient(155deg, rgba(12, 30, 63, .83), rgba(7, 21, 48, .91));
+  backdrop-filter: blur(13px);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.12);
+}
+
+.profile-onboarding.welcome-page .profile-choice-child {
+  --profile-accent: rgba(255, 142, 164, .34);
+  --profile-border: #f4a2b4;
+  border-color: rgba(244, 162, 180, .78);
+}
+.profile-onboarding.welcome-page .profile-choice-student {
+  --profile-accent: rgba(91, 174, 255, .34);
+  --profile-border: #83c6ff;
+  border-color: rgba(111, 183, 255, .78);
+}
+.profile-onboarding.welcome-page .profile-choice-hafiz {
+  --profile-accent: rgba(92, 207, 150, .30);
+  --profile-border: #8bdcb2;
+  border-color: rgba(120, 211, 163, .78);
+}
+.profile-onboarding.welcome-page .profile-choice-teacher {
+  --profile-accent: rgba(192, 135, 255, .34);
+  --profile-border: #d1a6ff;
+  border-color: rgba(190, 145, 238, .78);
+}
+
+.profile-onboarding.welcome-page .profile-choice-icon {
+  color: #ffe1a1;
+  border: 1px solid rgba(255, 220, 157, .45);
+  background: rgba(255, 255, 255, .09);
+}
+.profile-onboarding.welcome-page .profile-choice-en {
+  color: rgba(235, 240, 250, .7);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.profile-onboarding.welcome-page .profile-choice > strong {
+  color: #fffaf0;
+  font-size: clamp(18px, 1.6vw, 23px);
+}
+.profile-onboarding.welcome-page .profile-choice-description,
+.profile-onboarding.welcome-page .profile-choice-details {
+  color: rgba(245, 247, 252, .86);
+  line-height: 1.9;
+  font-size: clamp(12px, 1vw, 14px);
+}
+.profile-onboarding.welcome-page .profile-choice-action {
+  color: #ffdc9b;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.profile-onboarding.welcome-page .profile-footnote {
+  color: rgba(255, 245, 224, .88);
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+  margin-top: clamp(18px, 3vh, 28px);
+  text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .profile-onboarding.welcome-page .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profile-onboarding.welcome-page .profile-choice {
+    min-height: 225px;
+  }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .profile-onboarding.welcome-page {
+    align-items: flex-start;
+    padding: 24px 14px;
+    background-position: center center;
+  }
+  .profile-onboarding.welcome-page .profile-brand {
+    margin-bottom: 20px;
+  }
+  .profile-onboarding.welcome-page .profile-brand strong {
+    font-size: 35px;
+  }
+  .profile-onboarding.welcome-page .profile-intro {
+    margin-bottom: 22px;
+  }
+  .profile-onboarding.welcome-page .profile-intro h1 {
+    font-size: 24px;
+  }
+  .profile-onboarding.welcome-page .profile-intro p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .profile-onboarding.welcome-page .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .profile-onboarding.welcome-page .profile-choice {
+    min-height: 220px;
+    padding: 14px 12px;
+    border-radius: 18px;
+  }
+  .profile-onboarding.welcome-page .profile-choice-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .profile-onboarding.welcome-page .profile-choice-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .profile-onboarding.welcome-page .profile-choice-en {
+    font-size: 8px;
+  }
+  .profile-onboarding.welcome-page .profile-choice > strong {
+    font-size: 16px;
+  }
+  .profile-onboarding.welcome-page .profile-choice-description,
+  .profile-onboarding.welcome-page .profile-choice-details {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .profile-onboarding.welcome-page .profile-choice-action {
+    font-size: 11px;
+    padding-top: 12px;
+  }
+  .profile-onboarding.welcome-page .profile-footnote {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 360px) {
+  .profile-onboarding.welcome-page .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-onboarding.welcome-page .profile-choice {
+    min-height: 190px;
+  }
 }
