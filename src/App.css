@@ -3799,218 +3799,582 @@ button:focus-visible, input:focus-visible {
   }
 }
 
-/* =====================================
-   HIFDHI STUDENT MODE - ROYAL VIOLET
-===================================== */
+/* =====================================================
+   HIFDHI — STUDENT MODE | DARK LUXURY
+   Scoped to student mode only.
+   No application logic or data changes.
+===================================================== */
 
 .app[data-theme="student"] {
-  --theme-accent: #c4a5ff;
-  --theme-accent-bg: rgba(174, 130, 255, .16);
-  --gold: #d6b8ff;
-}
+  --student-bg: #090710;
+  --student-panel: #151020;
+  --student-panel-soft: #1c152b;
+  --student-purple: #8b5cf6;
+  --student-purple-light: #b99aff;
+  --student-gold: #d8b978;
+  --student-text: #f4efff;
+  --student-muted: #aaa0bd;
+  --student-border: rgba(185, 154, 255, .16);
 
-/* SIDEBAR */
-.app[data-theme="student"] .sidebar {
-  background: linear-gradient(
-    180deg,
-    #211638 0%,
-    #171027 55%,
-    #100c20 100%
-  );
-}
-
-/* MAIN HERO */
-.app[data-theme="student"] .hero {
   background:
-    radial-gradient(
-      circle at 77% 50%,
-      rgba(183, 137, 255, .23),
-      transparent 30%
-    ),
-    linear-gradient(
-      112deg,
-      #382354 0%,
-      #251638 57%,
-      #171027 100%
-    );
+    radial-gradient(ellipse at 78% 0%, rgba(105, 55, 170, .17), transparent 34%),
+    radial-gradient(ellipse at 10% 80%, rgba(87, 48, 130, .10), transparent 35%),
+    var(--student-bg);
+
+  color: var(--student-text);
 }
 
-/* BRAND AND PRIMARY BUTTONS */
-.app[data-theme="student"] .brand-icon,
-.app[data-theme="student"] .primary-button {
-  color: #241535;
-  background: linear-gradient(
-    135deg,
-    #e4d2ff,
-    #b68aff
-  );
+/* Main background */
+.app[data-theme="student"] .main {
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(125, 75, 190, .07), transparent 32%),
+    transparent;
 }
 
-/* ACTIVE NAVIGATION */
+/* Sidebar */
+.app[data-theme="student"] .sidebar {
+  background:
+    linear-gradient(180deg, #171024 0%, #0d0a15 100%);
+  border-left: 1px solid var(--student-border);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, .22);
+}
+
+.app[data-theme="student"] .brand {
+  border-bottom-color: var(--student-border);
+}
+
+.app[data-theme="student"] .brand-icon {
+  color: #170f22;
+  background: linear-gradient(145deg, #ead5a4, #b98b48);
+  box-shadow: 0 5px 22px rgba(216, 185, 120, .18);
+}
+
+.app[data-theme="student"] .brand h1 {
+  color: #f4e9ff;
+}
+
+.app[data-theme="student"] .sidebar-label {
+  color: #9282aa;
+}
+
+.app[data-theme="student"] .nav-item {
+  color: #b5a9c9;
+  border-color: transparent;
+  transition: .22s ease;
+}
+
+.app[data-theme="student"] .nav-item:hover {
+  color: #fff;
+  background: rgba(139, 92, 246, .10);
+  border-color: rgba(185, 154, 255, .12);
+}
+
 .app[data-theme="student"] .nav-item.active {
-  color: #f0e5ff;
-  background: rgba(174, 130, 255, .14);
-  border-color: rgba(190, 155, 255, .3);
-  box-shadow: inset -3px 0 0 #bd94ff;
+  color: #fff;
+  background: linear-gradient(
+    100deg,
+    rgba(139, 92, 246, .25),
+    rgba(139, 92, 246, .07)
+  );
+  border-color: rgba(185, 154, 255, .23);
+  box-shadow: inset -3px 0 0 var(--student-gold);
 }
 
 .app[data-theme="student"] .nav-item.active svg,
 .app[data-theme="student"] .nav-active-dot {
-  color: #c4a5ff;
-  background: #c4a5ff;
+  color: var(--student-gold);
+  background-color: var(--student-gold);
 }
 
-/* WELCOME CARD */
-.student-welcome {
-  border: 1px solid rgba(190, 150, 255, .38);
+.app[data-theme="student"] .sidebar-quote {
+  color: #e8ddf7;
+  background: rgba(139, 92, 246, .07);
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .sidebar-quote svg {
+  color: var(--student-gold);
+}
+
+/* Top bar */
+.app[data-theme="student"] .topbar {
+  border-bottom-color: var(--student-border);
+}
+
+.app[data-theme="student"] .topbar-eyebrow {
+  color: #a99bbd;
+}
+
+.app[data-theme="student"] .topbar-start strong {
+  color: #f4efff;
+}
+
+.app[data-theme="student"] .topbar-badge {
+  color: #d7c9eb;
+  background: rgba(139, 92, 246, .09);
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .online-dot {
+  background: #c7a6ff;
+  box-shadow: 0 0 10px rgba(167, 120, 255, .65);
+}
+
+.app[data-theme="student"] .menu-toggle {
+  color: #e5d7fa;
+  background: #1b1428;
+  border-color: var(--student-border);
+}
+
+/* Student welcome hero */
+.app[data-theme="student"] .student-welcome {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(185, 154, 255, .30);
   background:
     radial-gradient(
       circle at 90% 10%,
-      rgba(190, 130, 255, .22),
+      rgba(160, 105, 255, .22),
       transparent 38%
     ),
     radial-gradient(
-      circle at 10% 90%,
-      rgba(112, 80, 190, .16),
-      transparent 40%
+      circle at 10% 100%,
+      rgba(216, 185, 120, .10),
+      transparent 35%
     ),
-    linear-gradient(
-      115deg,
-      #30204f,
-      #17102d
-    );
-  box-shadow: 0 15px 40px rgba(0, 0, 0, .22);
+    linear-gradient(115deg, #26183b 0%, #171020 58%, #100d19 100%);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
 }
 
-.student-welcome .adaptive-kicker {
-  color: #d0b5ff;
+.app[data-theme="student"] .student-welcome::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  left: -95px;
+  bottom: -155px;
+  border: 1px solid rgba(216, 185, 120, .17);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(216, 185, 120, .025),
+    0 0 0 50px rgba(216, 185, 120, .018);
+  pointer-events: none;
 }
 
-.student-welcome .adaptive-welcome h2 {
-  color: #f5edff;
+.app[data-theme="student"] .adaptive-kicker {
+  color: var(--student-gold);
 }
 
-.student-welcome .adaptive-welcome p {
-  color: #c0b1d8;
+.app[data-theme="student"] .adaptive-kicker svg {
+  color: var(--student-gold);
 }
 
-/* SUMMARY STATISTICS */
-.student-welcome .adaptive-summary-grid > div {
-  border-color: rgba(190, 150, 255, .2);
-  background: rgba(12, 7, 27, .38);
+.app[data-theme="student"] .student-welcome h2 {
+  color: #fff8ed;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, .22);
 }
 
-.student-welcome .adaptive-summary-grid strong {
-  color: #d4b5ff;
+.app[data-theme="student"] .student-welcome p {
+  color: #c4b5d8;
 }
 
-.student-welcome .adaptive-summary-grid span {
-  color: #b5a5ce;
+/* Student hero buttons */
+.app[data-theme="student"] .adaptive-primary {
+  color: #1a1025;
+  background: linear-gradient(135deg, #e8d3a1, #bd9453);
+  border: 1px solid rgba(255, 232, 184, .35);
+  box-shadow: 0 7px 20px rgba(190, 148, 83, .16);
 }
 
-/* DASHBOARD CARDS */
-.student-tool-card {
-  border: 1px solid rgba(174, 130, 255, .22);
-  background: linear-gradient(
-    145deg,
-    #29203f,
-    #171127
-  );
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
-  transition: .25s ease;
+.app[data-theme="student"] .adaptive-primary:hover {
+  filter: brightness(1.09);
+  box-shadow: 0 9px 24px rgba(190, 148, 83, .24);
 }
 
-.student-tool-card:hover {
+.app[data-theme="student"] .adaptive-secondary {
+  color: #e8ddf7;
+  background: rgba(139, 92, 246, .11);
+  border-color: rgba(185, 154, 255, .24);
+}
+
+.app[data-theme="student"] .adaptive-secondary:hover {
+  background: rgba(139, 92, 246, .20);
+}
+
+/* Summary statistics */
+.app[data-theme="student"] .adaptive-summary-grid > div {
+  background: rgba(10, 7, 17, .36);
+  border-color: rgba(185, 154, 255, .17);
+  backdrop-filter: blur(8px);
+}
+
+.app[data-theme="student"] .adaptive-summary-grid strong {
+  color: var(--student-gold);
+  text-shadow: 0 0 18px rgba(216, 185, 120, .15);
+}
+
+.app[data-theme="student"] .adaptive-summary-grid span {
+  color: #c2b5d4;
+}
+
+/* Student tool cards */
+.app[data-theme="student"] .student-tool-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(139, 92, 246, .09), transparent 45%),
+    linear-gradient(145deg, #1c1529, #110d19);
+  border: 1px solid var(--student-border);
+  border-radius: 18px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, .20);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.app[data-theme="student"] .student-tool-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(190, 150, 255, .48);
-  box-shadow: 0 16px 35px rgba(112, 75, 180, .13);
+  border-color: rgba(185, 154, 255, .34);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .27);
 }
 
-/* CARD ICONS */
-.student-tool-icon {
-  color: #d1b4ff;
-  background: rgba(174, 130, 255, .15);
+.app[data-theme="student"] .student-tool-icon {
+  color: #c5a5ff;
+  background: rgba(139, 92, 246, .15);
+  border: 1px solid rgba(185, 154, 255, .12);
 }
 
-.student-tool-icon.goal-icon {
-  color: #e0c2ff;
-  background: rgba(174, 130, 255, .17);
+.app[data-theme="student"] .student-tool-icon.goal-icon {
+  color: var(--student-gold);
+  background: rgba(216, 185, 120, .12);
 }
 
-/* CARD TEXT */
-.student-tool-heading h3 {
-  color: #f1e8ff;
+.app[data-theme="student"] .student-tool-heading small {
+  color: #a99bbd;
 }
 
-.student-tool-heading small {
-  color: #b5a5ce;
+.app[data-theme="student"] .student-tool-heading h3 {
+  color: #f4efff;
 }
 
-.student-resume-detail {
-  color: #b9accd;
+.app[data-theme="student"] .student-resume-detail {
+  color: #b9accb;
 }
 
-.student-resume-detail strong {
-  color: #e5d6ff;
+.app[data-theme="student"] .student-resume-detail strong {
+  color: #ead8ad;
 }
 
-/* BUTTONS */
-.student-tool-button {
-  color: #241535;
-  border-color: rgba(190, 150, 255, .3);
-  background: linear-gradient(
-    135deg,
-    #e2d0ff,
-    #b58aff
-  );
+/* Continue reading button */
+.app[data-theme="student"] .student-tool-button {
+  color: #1a1025;
+  background: linear-gradient(135deg, #e8d3a1, #bd9453);
+  border: 1px solid rgba(255, 232, 184, .3);
+  box-shadow: 0 6px 18px rgba(190, 148, 83, .12);
 }
 
-.student-tool-button:hover {
-  box-shadow: 0 5px 20px rgba(174, 130, 255, .2);
+.app[data-theme="student"] .student-tool-button:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 22px rgba(190, 148, 83, .20);
 }
 
-/* DAILY GOAL */
-.student-goal-edit {
-  color: #d0c2e5;
+/* Daily goal */
+.app[data-theme="student"] .student-goal-edit {
+  color: #c7bad8;
 }
 
-.student-goal-edit input {
-  color: #f5edff;
-  border-color: rgba(190, 150, 255, .35);
-  background: rgba(12, 7, 27, .5);
+.app[data-theme="student"] .student-goal-edit input {
+  color: #fff;
+  background: #100b19;
+  border-color: rgba(185, 154, 255, .30);
 }
 
-.student-goal-progress-row {
-  color: #c2b3d8;
+.app[data-theme="student"] .student-goal-edit input:focus {
+  border-color: var(--student-gold);
+  box-shadow: 0 0 0 3px rgba(216, 185, 120, .10);
 }
 
-.student-goal-progress-row strong {
-  color: #d6b8ff;
+.app[data-theme="student"] .student-goal-progress-row {
+  color: #b9accb;
 }
 
-.student-goal-track {
-  background: rgba(8, 5, 19, .65);
+.app[data-theme="student"] .student-goal-progress-row strong {
+  color: var(--student-gold);
 }
 
-.student-goal-track span {
-  background: linear-gradient(
-    90deg,
-    #8e65d6,
-    #d5b5ff
-  );
+.app[data-theme="student"] .student-goal-track {
+  background: rgba(5, 3, 10, .72);
+  border: 1px solid rgba(185, 154, 255, .10);
 }
 
-.student-goal-note {
-  color: #b7a8cc;
+.app[data-theme="student"] .student-goal-track span {
+  background: linear-gradient(90deg, #8150d8, #c19aff, #e0c18a);
+  box-shadow: 0 0 14px rgba(160, 105, 255, .24);
 }
 
-/* RESPONSIVE */
+.app[data-theme="student"] .student-goal-note {
+  color: #a99bbd;
+}
+
+/* General student page headings */
+.app[data-theme="student"] .section-kicker {
+  color: #c5a5ff;
+}
+
+.app[data-theme="student"] .section-heading h3,
+.app[data-theme="student"] .progress-top h3,
+.app[data-theme="student"] .page-title-row h2 {
+  color: #f4efff;
+}
+
+.app[data-theme="student"] .page-title-row p,
+.app[data-theme="student"] .section-note {
+  color: #a99bbd;
+}
+
+.app[data-theme="student"] .memorize-title-icon {
+  color: var(--student-gold);
+  background: rgba(139, 92, 246, .10);
+  border-color: var(--student-border);
+}
+
+/* Cards and panels across student pages */
+.app[data-theme="student"] .stat-card,
+.app[data-theme="student"] .feature-card,
+.app[data-theme="student"] .progress-card,
+.app[data-theme="student"] .practice-card,
+.app[data-theme="student"] .practice-start-card,
+.app[data-theme="student"] .saved-ayah-card,
+.app[data-theme="student"] .empty-card,
+.app[data-theme="student"] .surah-card,
+.app[data-theme="student"] .mushaf-container,
+.app[data-theme="student"] .audio-player-card,
+.app[data-theme="student"] .smart-intro-card,
+.app[data-theme="student"] .smart-start-card,
+.app[data-theme="student"] .smart-session-card,
+.app[data-theme="student"] .smart-stat-card {
+  background-color: #171020;
+  border-color: var(--student-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+}
+
+.app[data-theme="student"] .stat-card,
+.app[data-theme="student"] .feature-card,
+.app[data-theme="student"] .practice-card,
+.app[data-theme="student"] .practice-start-card,
+.app[data-theme="student"] .saved-ayah-card,
+.app[data-theme="student"] .empty-card {
+  background-image: linear-gradient(145deg, #1d162b, #120e1b);
+}
+
+.app[data-theme="student"] .stat-number,
+.app[data-theme="student"] .feature-card h4,
+.app[data-theme="student"] .empty-card h3 {
+  color: #f4efff;
+}
+
+.app[data-theme="student"] .stat-label,
+.app[data-theme="student"] .feature-card p,
+.app[data-theme="student"] .empty-card p {
+  color: #a99bbd;
+}
+
+.app[data-theme="student"] .stat-icon.purple {
+  color: #c5a5ff;
+  background: rgba(139, 92, 246, .14);
+}
+
+.app[data-theme="student"] .stat-icon.gold {
+  color: var(--student-gold);
+  background: rgba(216, 185, 120, .13);
+}
+
+/* Progress */
+.app[data-theme="student"] .progress-percent {
+  color: var(--student-gold);
+}
+
+.app[data-theme="student"] .progress-track {
+  background: #0a0710;
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .progress-fill {
+  background: linear-gradient(90deg, #8050d5, #bd94ff, #e0c18a);
+  box-shadow: 0 0 14px rgba(160, 105, 255, .20);
+}
+
+/* Secondary controls */
+.app[data-theme="student"] .secondary-button,
+.app[data-theme="student"] .back-button,
+.app[data-theme="student"] .text-button {
+  color: #e1d4f3;
+  background: rgba(139, 92, 246, .09);
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .secondary-button:hover,
+.app[data-theme="student"] .back-button:hover {
+  background: rgba(139, 92, 246, .17);
+}
+
+.app[data-theme="student"] .primary-button {
+  color: #1a1025;
+  background: linear-gradient(135deg, #e8d3a1, #bd9453);
+  border-color: rgba(255, 232, 184, .30);
+}
+
+/* Search and form controls */
+.app[data-theme="student"] .search-box {
+  color: #c5a5ff;
+  background: #151020;
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .search-box input {
+  color: #f4efff;
+}
+
+.app[data-theme="student"] .search-box input::placeholder {
+  color: #8e829f;
+}
+
+.app[data-theme="student"] input,
+.app[data-theme="student"] select {
+  accent-color: #a77aff;
+}
+
+.app[data-theme="student"] .smart-select,
+.app[data-theme="student"] .audio-selectors select,
+.app[data-theme="student"] .audio-ayah-control input {
+  color: #f4efff;
+  background: #100b19;
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .smart-select option,
+.app[data-theme="student"] .audio-selectors select option {
+  color: #f4efff;
+  background: #171020;
+}
+
+/* Quran reading surface */
+.app[data-theme="student"] .mushaf-container {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, .09), transparent 45%),
+    #151020;
+}
+
+.app[data-theme="student"] .mushaf-header {
+  color: #c7bad8;
+  background: rgba(139, 92, 246, .07);
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .mushaf-header h3,
+.app[data-theme="student"] .mushaf-text,
+.app[data-theme="student"] .bismillah {
+  color: #f4eafa;
+}
+
+.app[data-theme="student"] .ayah-number {
+  color: var(--student-gold);
+  border-color: rgba(216, 185, 120, .48);
+  background: rgba(216, 185, 120, .08);
+}
+
+/* Audio player */
+.app[data-theme="student"] .audio-cover {
+  background: radial-gradient(circle, #49306b, #171020 72%);
+  border-color: rgba(185, 154, 255, .30);
+}
+
+.app[data-theme="student"] .audio-cover-circle {
+  color: #e3d3ff;
+  border-color: rgba(216, 185, 255, .40);
+}
+
+.app[data-theme="student"] .audio-player-card h3 {
+  color: #ead8ad;
+}
+
+.app[data-theme="student"] .audio-main-button {
+  color: #1a1025;
+  background: linear-gradient(135deg, #e8d3a1, #bd9453);
+}
+
+.app[data-theme="student"] .audio-skip-button {
+  color: #eadfff;
+  background: #30213f;
+}
+
+/* Smart memorization */
+.app[data-theme="student"] .smart-stat-card {
+  color: var(--student-gold);
+  background: #1a1327;
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .smart-stat-card strong {
+  color: #f4efff;
+}
+
+.app[data-theme="student"] .smart-stat-card span {
+  color: #b9accb;
+}
+
+.app[data-theme="student"] .smart-ayah-box,
+.app[data-theme="student"] .practice-ayah-box {
+  background: #100b19;
+  border-color: var(--student-border);
+}
+
+.app[data-theme="student"] .smart-instruction {
+  color: #ead8ad;
+  background: rgba(216, 185, 120, .09);
+}
+
+/* Footer */
+.app[data-theme="student"] .app-footer {
+  color: #81758f;
+  border-top-color: var(--student-border);
+}
+
+/* Focus visibility */
+.app[data-theme="student"] button:focus-visible,
+.app[data-theme="student"] input:focus-visible,
+.app[data-theme="student"] select:focus-visible {
+  outline: 2px solid var(--student-gold);
+  outline-offset: 3px;
+}
+
+/* Mobile refinements */
 @media (max-width: 760px) {
-  .student-welcome {
-    border-radius: 18px;
+  .app[data-theme="student"] .student-welcome {
+    padding: 22px;
   }
 
-  .student-tool-card {
-    border-radius: 15px;
+  .app[data-theme="student"] .student-tools-grid {
+    gap: 13px;
+  }
+
+  .app[data-theme="student"] .sidebar {
+    background: linear-gradient(180deg, #171024, #0d0a15);
+    box-shadow: -15px 0 45px rgba(0, 0, 0, .45);
+  }
+}
+
+@media (max-width: 480px) {
+  .app[data-theme="student"] .student-welcome h2 {
+    font-size: 23px;
+  }
+
+  .app[data-theme="student"] .adaptive-actions {
+    gap: 8px;
+  }
+
+  .app[data-theme="student"] .adaptive-primary,
+  .app[data-theme="student"] .adaptive-secondary {
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: 10px;
   }
 }
