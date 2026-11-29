@@ -1516,8 +1516,12 @@ function completeScheduledReview(isDifficult = false) {
             return (
               <button
                 key={item.id}
-                className={`nav-item ${active === item.id ? "active" : ""}`}
-                onClick={() => changePage(item.id)}
+className={`nav-item ${active === item.id ? "active" : ""} ${
+  profile.id === "student" &&
+  ["daily", "heart", "challenge", "journal", "journey"].includes(item.id)
+    ? "student-feature-nav"
+    : ""
+}`}               onClick={() => changePage(item.id)}
               >
                 <Icon size={19} />
                 <span>{item.label}</span>
@@ -3210,15 +3214,13 @@ function completeScheduledReview(isDifficult = false) {
 
         {/* DAILY CHALLENGE */}
         {active === "challenge" && (
-<section className={`page-content feature-page ${profile.id === "student" ? "student-challenge-page" : ""}`}>            <div className="page-title-row"><div><span className="section-kicker">الإيمان قول وعمل</span><h2>تحدي التطبيق</h2><p>خطوة عملية صغيرة مستوحاة من قيمة إسلامية.</p></div><div className="memorize-title-icon"><Gift size={27} /></div></div>
-            <article className="reflection-card challenge-card"><span className="reflection-label"><Sparkles size={16} /> قيمة اليوم: {todayChallenge.value}</span><h3>{todayChallenge.title}</h3><p>{todayChallenge.description}</p><button className="primary-button" disabled={Boolean(challengeDone[todayKey()])} onClick={() => setChallengeDone((old) => ({ ...old, [todayKey()]: true }))}>{challengeDone[todayKey()] ? <><CircleCheck size={18} /> أنجزت تحدي اليوم</> : <><Check size={18} /> أتممت التحدي</>}</button><p className="feature-hint">اختر ما تستطيع فعله بصدق وإخلاص، ولا تجعل التحدي عبئًا عليك.</p></article>
+<section className={`page-content feature-page ${profile.id === "student" ? "student-journey-page" : ""}`}>            <article className="reflection-card challenge-card"><span className="reflection-label"><Sparkles size={16} /> قيمة اليوم: {todayChallenge.value}</span><h3>{todayChallenge.title}</h3><p>{todayChallenge.description}</p><button className="primary-button" disabled={Boolean(challengeDone[todayKey()])} onClick={() => setChallengeDone((old) => ({ ...old, [todayKey()]: true }))}>{challengeDone[todayKey()] ? <><CircleCheck size={18} /> أنجزت تحدي اليوم</> : <><Check size={18} /> أتممت التحدي</>}</button><p className="feature-hint">اختر ما تستطيع فعله بصدق وإخلاص، ولا تجعل التحدي عبئًا عليك.</p></article>
           </section>
         )}
 
         {/* QURAN JOURNAL */}
         {active === "journal" && (
-<section className={`page-content feature-page ${profile.id === "student" ? "student-challenge-page" : ""}`}>            <div className="page-title-row"><div><span className="section-kicker">أثر القرآن في يومك</span><h2>بصمتي القرآنية</h2><p>سجّل وقفتك مع آية وما تريد تطبيقه في حياتك.</p></div><div className="memorize-title-icon"><PenLine size={27} /></div></div>
-            <form className="reflection-card journal-form" onSubmit={saveReflection}><label>الآية أو السورة (اختياري)<input value={journalVerse} onChange={(e) => setJournalVerse(e.target.value)} placeholder="مثال: سورة العصر، الآية ٢" /></label><label>ماذا تعلمت اليوم؟<textarea value={journalLearning} onChange={(e) => setJournalLearning(e.target.value)} rows={3} placeholder="اكتب المعنى أو الفائدة التي لامست قلبك..." /></label><label>كيف سأطبق ذلك؟<textarea value={journalAction} onChange={(e) => setJournalAction(e.target.value)} rows={3} placeholder="خطوة عملية ألتزم بها..." /></label><button className="primary-button" type="submit" disabled={!journalLearning.trim() && !journalAction.trim()}><Send size={17} /> احفظ بصمتي</button></form>
+<section className={`page-content feature-page ${profile.id === "student" ? "student-journey-page" : ""}`}>            <form className="reflection-card journal-form" onSubmit={saveReflection}><label>الآية أو السورة (اختياري)<input value={journalVerse} onChange={(e) => setJournalVerse(e.target.value)} placeholder="مثال: سورة العصر، الآية ٢" /></label><label>ماذا تعلمت اليوم؟<textarea value={journalLearning} onChange={(e) => setJournalLearning(e.target.value)} rows={3} placeholder="اكتب المعنى أو الفائدة التي لامست قلبك..." /></label><label>كيف سأطبق ذلك؟<textarea value={journalAction} onChange={(e) => setJournalAction(e.target.value)} rows={3} placeholder="خطوة عملية ألتزم بها..." /></label><button className="primary-button" type="submit" disabled={!journalLearning.trim() && !journalAction.trim()}><Send size={17} /> احفظ بصمتي</button></form>
             <div className="section-heading"><div><span className="section-kicker">ذكريات التدبر</span><h3>تأملاتي السابقة ({journalEntries.length})</h3></div></div>
             {journalEntries.length ? <div className="journal-list">{journalEntries.map((entry) => <article className="journal-entry" key={entry.id}><div className="journal-entry-top"><strong>{entry.verse || "وقفة قرآنية"}</strong><span>{entry.date}</span></div>{entry.learning && <p><b>ما تعلمته:</b> {entry.learning}</p>}{entry.action && <p><b>تطبيقي:</b> {entry.action}</p>}<button className="text-button" onClick={() => setJournalEntries((items) => items.filter((item) => item.id !== entry.id))}>حذف هذه الوقفة</button></article>)}</div> : <div className="empty-state">لم تسجل أي تأمل بعد. ابدأ بأول وقفة قرآنية.</div>}
           </section>
@@ -3226,8 +3228,7 @@ function completeScheduledReview(isDifficult = false) {
 
         {/* ACTIVITY HISTORY */}
         {active === "activity" && (
-<section className={`page-content feature-page ${profile.id === "student" ? "student-challenge-page" : ""}`}>            <div className="page-title-row">
-              <div>
+<section className={`page-content feature-page ${profile.id === "student" ? "student-journey-page" : ""}`}>              <div>
                 <span className="section-kicker">مواظبتك مع القرآن</span>
                 <h2>سجل النشاط</h2>
                 <p>كل يوم اقتربت فيه من القرآن هو خطوة تستحق التقدير.</p>
@@ -3269,8 +3270,7 @@ function completeScheduledReview(isDifficult = false) {
 
         {/* JOURNEY MAP */}
         {active === "journey" && (
-<section className={`page-content feature-page ${profile.id === "student" ? "student-challenge-page" : ""}`}>            <div className="page-title-row"><div><span className="section-kicker">كل خطوة لها أثر</span><h2>خريطة رحلتي</h2><p>نظرة على ما أنجزته في القراءة والحفظ والتدبر.</p></div><div className="memorize-title-icon"><Map size={27} /></div></div>
-            <div className="journey-map"><div className="journey-node"><span className="journey-node-icon"><BookOpen size={22} /></span><div><strong>القراءة</strong><p>{readSurahsCount} سورة قرأتها</p></div><span className="journey-count">{Object.keys(readingHistory).length} يوم نشاط</span></div><div className="journey-line" /><div className="journey-node"><span className="journey-node-icon gold-node"><Brain size={22} /></span><div><strong>الحفظ</strong><p>{memorizedAyahs.length} آية محفوظة</p></div><span className="journey-count">{progress}% من القرآن</span></div><div className="journey-line" /><div className="journey-node"><span className="journey-node-icon"><Sparkles size={22} /></span><div><strong>التدبر</strong><p>{journalEntries.length} وقفة مسجلة</p></div><span className="journey-count">{journalEntries.length} تأمل</span></div><div className="journey-line" /><div className="journey-node"><span className="journey-node-icon gold-node"><Gift size={22} /></span><div><strong>التطبيق</strong><p>{Object.values(challengeDone).filter(Boolean).length} تحديات مكتملة</p></div><span className="journey-count">عمل وقيمة</span></div></div>
+<section className={`page-content feature-page ${profile.id === "student" ? "student-journey-page" : ""}`}>            <div className="journey-map"><div className="journey-node"><span className="journey-node-icon"><BookOpen size={22} /></span><div><strong>القراءة</strong><p>{readSurahsCount} سورة قرأتها</p></div><span className="journey-count">{Object.keys(readingHistory).length} يوم نشاط</span></div><div className="journey-line" /><div className="journey-node"><span className="journey-node-icon gold-node"><Brain size={22} /></span><div><strong>الحفظ</strong><p>{memorizedAyahs.length} آية محفوظة</p></div><span className="journey-count">{progress}% من القرآن</span></div><div className="journey-line" /><div className="journey-node"><span className="journey-node-icon"><Sparkles size={22} /></span><div><strong>التدبر</strong><p>{journalEntries.length} وقفة مسجلة</p></div><span className="journey-count">{journalEntries.length} تأمل</span></div><div className="journey-line" /><div className="journey-node"><span className="journey-node-icon gold-node"><Gift size={22} /></span><div><strong>التطبيق</strong><p>{Object.values(challengeDone).filter(Boolean).length} تحديات مكتملة</p></div><span className="journey-count">عمل وقيمة</span></div></div>
             <div className="progress-card"><div className="progress-top"><div><span className="section-kicker">إجمالي الحفظ</span><h3>استمر ولو بالقليل</h3></div><div className="progress-percent">{progress}%</div></div><div className="progress-track"><div className="progress-fill" style={{ width: `${progress}%` }} /></div><div className="progress-bottom"><span>{memorizedAyahs.length.toLocaleString("ar")} آية</span><span>٦٢٣٦ آية</span></div></div>
           </section>
         )}
