@@ -4816,4 +4816,14 @@ button:focus-visible, input:focus-visible {
   color: #c3a8ed;
   letter-spacing: .3px;
 }
-
+.adaptive-dashboard-hafiz .hafiz-welcome {
+  background-image:
+    linear-gradient(
+      rgba(5, 35, 30, 0.48),
+      rgba(5, 35, 30, 0.72)
+    ),
+    url("/images/hafiz-background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
