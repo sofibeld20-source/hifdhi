@@ -5276,3 +5276,11 @@ button:focus-visible, input:focus-visible {
 .app[data-theme="teacher"] .nav-item.active svg,
 .app[data-theme="teacher"] .nav-active-dot { color: #b9dcff !important; background: #b9dcff !important; 
 }
+@media (max-width: 760px) {
+  .app[data-theme="teacher"] .teacher-welcome {
+    background-position: 28% center;
+    background-image:
+      linear-gradient(180deg, rgba(4, 25, 55, .76), rgba(4, 25, 55, .88)),
+      url("/images/teacher-mode-bg.png");
+  }
+}
