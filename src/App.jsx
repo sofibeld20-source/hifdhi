@@ -1867,24 +1867,74 @@ className={`nav-item ${active === item.id ? "active" : ""} ${
               </div>
             )}
 
-            {profile.id === "teacher" && (
-              <div className="adaptive-welcome teacher-welcome">
-                <div className="adaptive-welcome-copy">
-                  <span className="adaptive-kicker"><Brain size={16} /> مساحة الأستاذ</span>
-                  <h2>رفقة تعليمية تبدأ بالتنظيم والمتابعة.</h2>
-                  <p>هذه نسخة تمهيدية من مساحة الأستاذ. إدارة الطلاب ومجموعاتهم وصلاحياتهم غير مفعّلة بعد.</p>
-                  <div className="adaptive-actions">
-                    <button className="adaptive-primary" onClick={() => changePage("quran")}><BookOpen size={17} /> تصفح القرآن</button>
-                    <button className="adaptive-secondary" onClick={() => changePage("journal")}><PenLine size={17} /> مساحة التأمل</button>
-                  </div>
-                </div>
-                <div className="teacher-preview-note">
-                  <Brain size={31} />
-                  <strong>معاينة مساحة الأستاذ</strong>
-                  <span>ستُضاف إدارة المتعلمين بعد إعداد قاعدة البيانات ونظام الصلاحيات.</span>
-                </div>
-              </div>
-            )}
+          {profile.id === "teacher" && (
+  <>
+    <div className="adaptive-welcome teacher-welcome">
+      <div className="adaptive-welcome-copy">
+        <span className="adaptive-kicker teacher-space-badge">
+          <GraduationCap size={17} /> فضاء المعلّم
+        </span>
+
+        <h2>رفقة تعليمية تبدأ بالتنظيم والمتابعة.</h2>
+
+        <p>
+          هذه نسخة تمهيدية من مساحة الأستاذ. إدارة الطلاب
+          ومجموعاتهم وصلاحياتهم غير مفعّلة بعد.
+        </p>
+
+        <div className="adaptive-actions">
+          <button className="adaptive-primary" onClick={() => changePage("quran")}>
+            <BookOpen size={17} /> تصفح القرآن
+          </button>
+
+          <button className="adaptive-secondary" onClick={() => changePage("journal")}>
+            <PenLine size={17} /> مساحة التأمل
+          </button>
+        </div>
+      </div>
+
+      <div className="teacher-preview-note">
+        <GraduationCap size={31} />
+        <strong>معاينة مساحة الأستاذ</strong>
+        <span>ستُضاف إدارة المتعلمين بعد إعداد قاعدة البيانات ونظام الصلاحيات.</span>
+      </div>
+    </div>
+
+    <section className="teacher-goals-card" aria-label="الأهداف التعليمية">
+      <div className="teacher-goals-heading">
+        <span className="teacher-goals-eyebrow">هوية تعليمية</span>
+        <h3>أهداف فضاء المعلّم</h3>
+        <p>ثلاث ركائز تساعد على بناء رحلة قرآنية منظّمة وهادفة.</p>
+      </div>
+
+      <div className="teacher-goals-grid">
+        <article className="teacher-goal-item">
+          <span className="teacher-goal-icon"><CalendarDays size={21} /></span>
+          <div>
+            <h4>التخطيط</h4>
+            <p>تنظيم خطوات التعلّم وتحديد الأولويات.</p>
+          </div>
+        </article>
+
+        <article className="teacher-goal-item">
+          <span className="teacher-goal-icon"><Target size={21} /></span>
+          <div>
+            <h4>المتابعة</h4>
+            <p>مراجعة التقدّم والمحافظة على الاستمرارية.</p>
+          </div>
+        </article>
+
+        <article className="teacher-goal-item">
+          <span className="teacher-goal-icon"><Lightbulb size={21} /></span>
+          <div>
+            <h4>التوجيه</h4>
+            <p>تقديم الإرشاد والتشجيع في رحلة الحفظ.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </>
+)}
 
             <div className="hero">
               <div className="hero-content">

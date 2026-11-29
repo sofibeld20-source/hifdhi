@@ -5296,4 +5296,104 @@ button:focus-visible, input:focus-visible {
   border: 1px solid rgba(94, 174, 255, 0.48);
   border-radius: 24px;
   overflow: hidden;
+} 
+
+/* Teacher Mode — Academic Identity */
+
+.app[data-theme="teacher"] .teacher-space-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(205, 228, 249, .48);
+  border-radius: 999px;
+  color: #e4f2ff !important;
+  background: linear-gradient(135deg, rgba(160, 205, 244, .22), rgba(11, 43, 78, .55));
+  font-weight: 800;
+}
+
+.app[data-theme="teacher"] .teacher-space-badge svg {
+  color: #c7e4ff;
+}
+
+.app[data-theme="teacher"] .teacher-goals-card {
+  display: grid;
+  grid-template-columns: minmax(190px, .8fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: center;
+  margin: 22px 0 28px;
+  padding: 24px;
+  border: 1px solid rgba(126, 184, 238, .25);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0f3052, #091f39);
+  box-shadow: 0 12px 30px rgba(0, 12, 29, .15);
+}
+
+.app[data-theme="teacher"] .teacher-goals-eyebrow {
+  color: #a9d5ff;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.app[data-theme="teacher"] .teacher-goals-heading h3 {
+  margin: 8px 0;
+  color: #f0f7ff;
+}
+
+.app[data-theme="teacher"] .teacher-goals-heading p {
+  color: #b8cee4;
+  line-height: 1.8;
+}
+
+.app[data-theme="teacher"] .teacher-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.app[data-theme="teacher"] .teacher-goal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px 13px;
+  border: 1px solid rgba(156, 199, 239, .17);
+  border-radius: 16px;
+  background: rgba(117, 174, 226, .08);
+}
+
+.app[data-theme="teacher"] .teacher-goal-icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  color: #c7e5ff;
+  background: rgba(117, 184, 244, .18);
+}
+
+.app[data-theme="teacher"] .teacher-goal-item h4 {
+  margin: 1px 0 5px;
+  color: #edf6ff;
+}
+
+.app[data-theme="teacher"] .teacher-goal-item p {
+  margin: 0;
+  color: #b6cde3;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .app[data-theme="teacher"] .teacher-goals-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .app[data-theme="teacher"] .teacher-goals-grid {
+    grid-template-columns: 1fr;
+  }
 }
