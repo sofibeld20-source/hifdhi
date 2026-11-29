@@ -2281,7 +2281,7 @@ button:focus-visible, input:focus-visible {
   .journey-count { display: none; }
 }
 
-/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â¨Ã˜Â·Ã˜Â§Ã™â€šÃ˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â³Ã™Ë†Ã˜Â± Ã™Ë†Ã˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â±Ã™â€¡Ã˜Â§ */
+/* ÃƒËœÃ‚ÂªÃƒËœÃ‚Â­ÃƒËœÃ‚Â³Ãƒâ„¢Ã… Ãƒâ„¢Ã¢â‚¬  ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â·ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¡ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â³Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â± Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â£ÃƒËœÃ‚Â²ÃƒËœÃ‚Â±ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±Ãƒâ„¢Ã¢â‚¬Â¡ÃƒËœÃ‚Â§ */
 .surah-card {
   display: flex;
   align-items: stretch;
@@ -2331,7 +2331,7 @@ button:focus-visible, input:focus-visible {
   cursor: default;
 }
 
-/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â§Ã™â€žÃ™â€¦Ã™Å Ã˜Â²Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â© */
+/* ÃƒËœÃ‚ÂªÃƒËœÃ‚Â­ÃƒËœÃ‚Â³Ãƒâ„¢Ã… Ãƒâ„¢Ã¢â‚¬  ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã… ÃƒËœÃ‚Â²ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¬ÃƒËœÃ‚Â¯Ãƒâ„¢Ã… ÃƒËœÃ‚Â¯ÃƒËœÃ‚Â© */
 .daily-card {
   margin-top: 15px;
 }
@@ -2674,7 +2674,7 @@ button:focus-visible, input:focus-visible {
 
 
 /* =========================================
-   HIFDHI ADAPTIVE Ã¢â‚¬â€ PROFILE SELECTION
+   HIFDHI ADAPTIVE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â PROFILE SELECTION
 ========================================= */
 
 .profile-onboarding {
@@ -3172,7 +3172,7 @@ button:focus-visible, input:focus-visible {
     url("/images/hifdhi-bg.png") center / cover no-repeat;
 }
 
-/* HIFDHI Adaptive Ã¢â‚¬â€ dedicated dashboards for each learning profile */
+/* HIFDHI Adaptive ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â dedicated dashboards for each learning profile */
 .adaptive-dashboard { padding-bottom: 36px; }
 .adaptive-welcome {
   display: flex; align-items: center; justify-content: space-between; gap: 28px;
@@ -3301,7 +3301,7 @@ button:focus-visible, input:focus-visible {
 }
 .child-hero-v2::before,
 .child-hero-v2::after {
-  content: "✦ · ✧ · ✦";
+  content: "âœ¦ Â· âœ§ Â· âœ¦";
   position: absolute;
   color: #ffe19a;
   letter-spacing: 8px;
@@ -3928,7 +3928,7 @@ button:focus-visible, input:focus-visible {
 }
 
 /* ==================================
-   HIFDHI — STUDENT PREMIUM THEME
+   HIFDHI â€” STUDENT PREMIUM THEME
 ================================== */
 
 .app[data-theme="student"] {
@@ -4108,7 +4108,7 @@ button:focus-visible, input:focus-visible {
 }
 
 .student-daily-verse .daily-card::before {
-  content: "۞";
+  content: "Ûž";
   display: block;
   color: rgba(244, 199, 107, .65);
   font-size: 38px;
@@ -4624,7 +4624,7 @@ button:focus-visible, input:focus-visible {
 }
 
 .student-heart-page .emotion-button::before {
-  content: "✦";
+  content: "âœ¦";
   display: block;
   color: #f4d48a;
   font-size: 17px;
@@ -4660,7 +4660,7 @@ button:focus-visible, input:focus-visible {
 }
 
 .student-heart-page .reflection-card::before {
-  content: "۞";
+  content: "Ûž";
   display: block;
   text-align: center;
   color: rgba(244,199,107,.7);
@@ -4830,7 +4830,7 @@ button:focus-visible, input:focus-visible {
   background-repeat: no-repeat !important;
 }
 
-/* ===== HIFDHI — Green Dashboard Theme ===== */
+/* ===== HIFDHI â€” Green Dashboard Theme ===== */
 
 :root {
   --green-deep: #092b24;
@@ -4841,12 +4841,12 @@ button:focus-visible, input:focus-visible {
   --green-gold: #d7bd79;
 }
 
-/* الخلفية العامة للوحة */
+/* Ø§Ù„Ø®Ù„ÙÙŠØ© Ø§Ù„Ø¹Ø§Ù…Ø© Ù„Ù„ÙˆØ­Ø© */
 .page-content {
   --border: rgba(158, 207, 177, .16);
 }
 
-/* بطاقات الإحصائيات */
+/* Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª */
 .stats-grid .stat-card {
   background: linear-gradient(135deg, #174d3b, #0d3028) !important;
   border-color: rgba(166, 215, 184, .2);
@@ -4861,13 +4861,13 @@ button:focus-visible, input:focus-visible {
   color: #b3cdbb;
 }
 
-/* أيقونات الإحصائيات */
+/* Ø£ÙŠÙ‚ÙˆÙ†Ø§Øª Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª */
 .stats-grid .stat-icon {
   color: #d7efdf !important;
   background: rgba(123, 190, 147, .15) !important;
 }
 
-/* بطاقة إنجاز الحفظ */
+/* Ø¨Ø·Ø§Ù‚Ø© Ø¥Ù†Ø¬Ø§Ø² Ø§Ù„Ø­ÙØ¸ */
 .progress-card {
   background: linear-gradient(120deg, #174d3b, #0b2d25) !important;
   border-color: rgba(166, 215, 184, .2);
@@ -4887,7 +4887,7 @@ button:focus-visible, input:focus-visible {
   box-shadow: 0 0 14px rgba(91, 181, 138, .25);
 }
 
-/* بطاقات اكتشف حِفْظِي ورفقة قرآنية يومية */
+/* Ø¨Ø·Ø§Ù‚Ø§Øª Ø§ÙƒØªØ´Ù Ø­ÙÙÙ’Ø¸ÙÙŠ ÙˆØ±ÙÙ‚Ø© Ù‚Ø±Ø¢Ù†ÙŠØ© ÙŠÙˆÙ…ÙŠØ© */
 .features-grid .feature-card {
   background: linear-gradient(145deg, #174d3b, #0d3028) !important;
   border-color: rgba(166, 215, 184, .18);
@@ -4916,7 +4916,7 @@ button:focus-visible, input:focus-visible {
   color: #d7bd79;
 }
 
-/* عناوين الأقسام */
+/* Ø¹Ù†Ø§ÙˆÙŠÙ† Ø§Ù„Ø£Ù‚Ø³Ø§Ù… */
 .section-kicker {
   color: #a9d2b5;
 }
@@ -4925,7 +4925,7 @@ button:focus-visible, input:focus-visible {
   color: #e6f4e9;
 }
 
-/* تأثير خفيف عند المرور */
+/* ØªØ£Ø«ÙŠØ± Ø®ÙÙŠÙ Ø¹Ù†Ø¯ Ø§Ù„Ù…Ø±ÙˆØ± */
 .stat-card,
 .feature-card {
   transition: .25s ease;
@@ -4937,7 +4937,7 @@ button:focus-visible, input:focus-visible {
 }
 
 /* =====================================
-   JOURNEY MAP — GREEN THEME
+   JOURNEY MAP â€” GREEN THEME
 ===================================== */
 
 .feature-page .journey-map {
@@ -5018,7 +5018,7 @@ button:focus-visible, input:focus-visible {
   color: #b0cdbb;
 }
 
-/* Green theme — content inside dashboard cards */
+/* Green theme â€” content inside dashboard cards */
 .feature-card,
 .feature-card h4,
 .feature-card p,
@@ -5042,4 +5042,92 @@ button:focus-visible, input:focus-visible {
 .feature-card:hover p,
 .feature-card:hover .feature-link {
   color: #ffffff !important;
+}
+
+
+/* =========================================
+   TEACHER MODE â€” BLUE GRADIENT IDENTITY
+   Applies to the profile card and teacher dashboard only.
+========================================= */
+
+.profile-onboarding.welcome-page .profile-choice-teacher {
+  --profile-accent: rgba(74, 153, 255, .34);
+  --profile-border: #83c5ff;
+  border-color: rgba(104, 177, 255, .82);
+  background:
+    radial-gradient(circle at 85% 12%, rgba(70, 151, 255, .24), transparent 38%),
+    linear-gradient(145deg, rgba(20, 57, 105, .94), rgba(8, 27, 59, .97) 68%, rgba(6, 19, 43, .98));
+  box-shadow:
+    0 14px 38px rgba(0, 0, 0, .24),
+    inset 0 1px rgba(224, 240, 255, .14),
+    0 0 26px rgba(54, 133, 224, .10);
+}
+
+.profile-onboarding.welcome-page .profile-choice-teacher:hover {
+  border-color: #b3dcff;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, .28),
+    0 0 30px rgba(64, 150, 255, .18);
+}
+
+.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-icon {
+  color: #c6e5ff;
+  border-color: rgba(153, 207, 255, .48);
+  background: linear-gradient(145deg, rgba(104, 177, 255, .22), rgba(35, 91, 157, .18));
+}
+
+.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-en {
+  color: #a9d5ff;
+}
+
+.profile-onboarding.welcome-page .profile-choice-teacher > strong {
+  color: #f1f8ff;
+}
+
+.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-description,
+.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-details {
+  color: rgba(222, 238, 255, .88);
+}
+
+.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-action {
+  color: #a9d5ff;
+}
+
+.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-action svg {
+  color: #8bc5ff;
+}
+
+/* Teacher dashboard palette */
+.app[data-theme="teacher"] {
+  --theme-accent: #9bcfff;
+  --theme-accent-bg: rgba(76, 151, 225, .16);
+}
+
+.app[data-theme="teacher"] .sidebar {
+  background: linear-gradient(180deg, #102f55 0%, #091d38 100%);
+}
+
+.app[data-theme="teacher"] .hero {
+  background:
+    radial-gradient(circle at 77% 50%, rgba(105, 177, 255, .23), transparent 26%),
+    linear-gradient(112deg, #174b80 0%, #10345e 57%, #091f3d 100%);
+}
+
+.app[data-theme="teacher"] .brand-icon,
+.app[data-theme="teacher"] .primary-button {
+  color: #102b49;
+  background: linear-gradient(135deg, #d9efff, #8fc7f5);
+}
+
+.app[data-theme="teacher"] .nav-item.active {
+  color: #edf7ff;
+  background: rgba(91, 165, 235, .17);
+  border-color: rgba(123, 190, 250, .30);
+  box-shadow: inset -3px 0 0 #8fc7f5;
+}
+
+.app[data-theme="teacher"] .nav-item.active svg,
+.app[data-theme="teacher"] .nav-active-dot {
+  color: #a9d5ff;
+  background: #a9d5ff;
 }
