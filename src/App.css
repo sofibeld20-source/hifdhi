@@ -4413,3 +4413,168 @@ button:focus-visible, input:focus-visible {
     padding: 20px 16px;
   }
 }
+
+/* ===== HIFDHI - STUDENT JOURNEY MAP ===== */
+
+.student-journey-page {
+  padding: 24px;
+}
+
+.student-journey-page .page-title-row h2 {
+  color: #eadbff;
+  font-size: 30px;
+}
+
+.student-journey-page .page-title-row p {
+  color: #c4bfd9;
+}
+
+.student-journey-page .memorize-title-icon {
+  color: #f4d48a;
+  background: rgba(244,199,107,.13);
+  border: 1px solid rgba(244,199,107,.3);
+  border-radius: 18px;
+}
+
+/* Journey container */
+.student-journey-page .journey-map {
+  padding: 28px;
+  border-radius: 25px;
+  border: 1px solid rgba(207,178,255,.22);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(130,95,190,.15), transparent 40%),
+    linear-gradient(145deg,#282044,#171d36);
+  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+}
+
+/* Each journey stage */
+.student-journey-page .journey-node {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 19px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(190,160,255,.15);
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.student-journey-page .journey-node:hover {
+  background: rgba(130,95,190,.13);
+  border-color: rgba(32,191,174,.4);
+}
+
+.student-journey-page .journey-node strong {
+  display: block;
+  color: #f4d48a;
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.student-journey-page .journey-node p {
+  color: #e5def4;
+  margin: 0;
+  line-height: 1.8;
+}
+
+.student-journey-page .journey-node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: #20bfae;
+  background: rgba(32,191,174,.12);
+  border: 1px solid rgba(32,191,174,.2);
+  border-radius: 15px;
+}
+
+.student-journey-page .journey-node-icon.gold-node {
+  color: #f4d48a;
+  background: rgba(244,199,107,.12);
+  border-color: rgba(244,199,107,.2);
+}
+
+.student-journey-page .journey-count {
+  margin-right: auto;
+  color: #d9c5ff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Connecting lines */
+.student-journey-page .journey-line {
+  height: 22px;
+  width: 2px;
+  margin-right: 43px;
+  border-right: 2px dashed rgba(190,160,255,.35);
+}
+
+/* Progress card */
+.student-journey-page .progress-card {
+  margin-top: 24px;
+  padding: 27px;
+  border-radius: 24px;
+  border: 1px solid rgba(207,178,255,.2);
+  background: linear-gradient(145deg,#30244f,#1b2940);
+  box-shadow: 0 14px 35px rgba(0,0,0,.16);
+}
+
+.student-journey-page .progress-top h3 {
+  color: #fff1d4;
+  margin-top: 8px;
+}
+
+.student-journey-page .progress-percent {
+  color: #20bfae;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.student-journey-page .progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.1);
+}
+
+.student-journey-page .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,#8061bd,#20bfae);
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.student-journey-page .progress-bottom {
+  color: #d8ccec;
+  margin-top: 13px;
+}
+
+/* Mobile */
+@media(max-width:760px) {
+  .student-journey-page {
+    padding: 12px;
+  }
+
+  .student-journey-page .journey-map,
+  .student-journey-page .progress-card {
+    padding: 17px;
+  }
+
+  .student-journey-page .journey-node {
+    gap: 11px;
+    padding: 14px 11px;
+    flex-wrap: wrap;
+  }
+
+  .student-journey-page .journey-count {
+    width: 100%;
+    margin-right: 59px;
+  }
+
+  .student-journey-page .journey-line {
+    margin-right: 33px;
+  }
+}
