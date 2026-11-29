@@ -3228,13 +3228,17 @@ className={`nav-item ${active === item.id ? "active" : ""} ${
 
         {/* ACTIVITY HISTORY */}
         {active === "activity" && (
-<section className={`page-content feature-page ${profile.id === "student" ? "student-journey-page" : ""}`}>              <div>
-                <span className="section-kicker">مواظبتك مع القرآن</span>
-                <h2>سجل النشاط</h2>
-                <p>كل يوم اقتربت فيه من القرآن هو خطوة تستحق التقدير.</p>
-              </div>
-              <div className="memorize-title-icon"><Flame size={27} /></div>
-            </div>
+        <section className={`page-content feature-page ${profile.id === "student" ? "student-journey-page" : ""}`}>
+  <div className="page-title-row">
+    <div>
+      <span className="section-kicker">مواظبتك مع القرآن</span>
+      <h2>سجل النشاط</h2>
+      <p>كل يوم اقتربت فيه من القرآن هو خطوة تستحق التقدير.</p>
+    </div>
+    <div className="memorize-title-icon">
+      <Flame size={27} />
+    </div>
+  </div>
             <div className="progress-card">
               <div className="progress-top">
                 <div><span className="section-kicker">استمرارية الرحلة</span><h3>أيام النشاط المسجلة</h3></div>
