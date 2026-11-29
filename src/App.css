@@ -4577,4 +4577,177 @@ button:focus-visible, input:focus-visible {
   .student-journey-page .journey-line {
     margin-right: 33px;
   }
+} 
+/* ===== BEAUTIFUL STUDENT HEART SPACE ===== */
+
+.student-heart-page {
+  padding: 24px;
 }
+
+.student-heart-page .page-title-row h2 {
+  color: #f0e5ff;
+  font-size: 32px;
+}
+
+.student-heart-page .page-title-row p {
+  color: #c6bddc;
+  line-height: 1.9;
+}
+
+.student-heart-page .memorize-title-icon {
+  color: #f4d48a;
+  background: linear-gradient(145deg,rgba(244,199,107,.2),rgba(130,95,190,.15));
+  border: 1px solid rgba(244,199,107,.3);
+  border-radius: 20px;
+}
+
+/* Emotion choices */
+.student-heart-page .emotion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.student-heart-page .emotion-button {
+  min-height: 75px;
+  position: relative;
+  overflow: hidden;
+  color: #e9ddff;
+  font-size: 17px;
+  font-weight: 700;
+  background: linear-gradient(145deg,#30264f,#1b2340);
+  border: 1px solid rgba(190,160,255,.22);
+  border-radius: 19px;
+  padding: 17px;
+  transition: all .3s ease;
+}
+
+.student-heart-page .emotion-button::before {
+  content: "✦";
+  display: block;
+  color: #f4d48a;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.student-heart-page .emotion-button:hover {
+  transform: translateY(-5px);
+  border-color: #20bfae;
+  box-shadow: 0 10px 25px rgba(32,191,174,.12);
+}
+
+.student-heart-page .emotion-button.selected {
+  color: white;
+  background: linear-gradient(145deg,#7656ad,#247e82);
+  border-color: #bca5ef;
+  box-shadow: 0 10px 28px rgba(32,191,174,.2);
+  transform: translateY(-3px);
+}
+
+/* Reflection */
+.student-heart-page .reflection-card {
+  position: relative;
+  overflow: hidden;
+  padding: 35px;
+  border-radius: 28px;
+  border: 1px solid rgba(207,178,255,.3);
+  background:
+    radial-gradient(ellipse at top right,rgba(120,90,180,.24),transparent 45%),
+    radial-gradient(ellipse at bottom left,rgba(32,191,174,.09),transparent 40%),
+    linear-gradient(145deg,#292044,#171d36);
+  box-shadow: 0 20px 50px rgba(0,0,0,.23);
+}
+
+.student-heart-page .reflection-card::before {
+  content: "۞";
+  display: block;
+  text-align: center;
+  color: rgba(244,199,107,.7);
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.student-heart-page .reflection-label {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: #f5d58f;
+  background: rgba(244,199,107,.1);
+  border: 1px solid rgba(244,199,107,.25);
+}
+
+.student-heart-page .feature-ayah {
+  color: #fff8e9;
+  font-family: "Amiri","Traditional Arabic",serif;
+  font-size: clamp(27px,3vw,37px);
+  line-height: 2.2;
+  text-align: center;
+  margin: 30px auto 15px;
+  max-width: 850px;
+}
+
+.student-heart-page .verse-reference {
+  color: #d9baff;
+  text-align: center;
+  margin: 15px 0 30px;
+}
+
+/* Reflection sections */
+.student-heart-page .meaning-panel {
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 20px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(190,160,255,.16);
+}
+
+.student-heart-page .meaning-panel strong {
+  display: block;
+  color: #f4d48a;
+  font-size: 17px;
+  margin: 12px 0;
+}
+
+.student-heart-page .meaning-panel p {
+  color: #eee8fa;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.student-heart-page .feature-hint {
+  color: #aaa5bf;
+  line-height: 1.9;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media(max-width:760px) {
+  .student-heart-page {
+    padding: 12px;
+  }
+
+  .student-heart-page .emotion-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .student-heart-page .emotion-button {
+    min-height: 68px;
+    padding: 12px;
+  }
+
+  .student-heart-page .reflection-card {
+    padding: 24px 16px;
+  }
+
+  .student-heart-page .feature-ayah {
+    font-size: 26px;
+    line-height: 2.1;
+  }
+}
+
