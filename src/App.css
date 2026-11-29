@@ -4816,14 +4816,16 @@ button:focus-visible, input:focus-visible {
   color: #c3a8ed;
   letter-spacing: .3px;
 }
+/* HAFIZ BACKGROUND IMAGE - FINAL OVERRIDE */
 .adaptive-dashboard-hafiz .hafiz-welcome {
   background-image:
     linear-gradient(
-      rgba(5, 35, 30, 0.48),
-      rgba(5, 35, 30, 0.72)
+      rgba(5, 35, 30, 0.35),
+      rgba(5, 35, 30, 0.60)
     ),
-    url("/images/hafiz-background.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+    url("/images/hafiz-background.png") !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
 }
