@@ -5276,23 +5276,24 @@ button:focus-visible, input:focus-visible {
 .app[data-theme="teacher"] .nav-item.active svg,
 .app[data-theme="teacher"] .nav-active-dot { color: #b9dcff !important; background: #b9dcff !important; 
 }
-/* Teacher Mode Background */
-.app[data-theme="teacher"] .teacher-welcome {
-  background-color: #08264d;
+/* Teacher Welcome Background */
+.app[data-theme="teacher"] .adaptive-welcome.teacher-welcome {
+  background-color: #08264d !important;
+
   background-image:
     linear-gradient(
       90deg,
-      rgba(3, 24, 53, .15) 0%,
-      rgba(4, 29, 63, .40) 45%,
-      rgba(4, 25, 55, .88) 100%
+      rgba(3, 24, 53, 0.15),
+      rgba(4, 29, 63, 0.45) 45%,
+      rgba(4, 25, 55, 0.90)
     ),
-    url("/images/teacher-mode-bg.png");
+    url("/images/teacher-mode-bg.png") !important;
 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
 
-  border: 1px solid rgba(94, 174, 255, .48);
+  border: 1px solid rgba(94, 174, 255, 0.48);
   border-radius: 24px;
   overflow: hidden;
 }
