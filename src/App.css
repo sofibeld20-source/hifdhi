@@ -2281,7 +2281,7 @@ button:focus-visible, input:focus-visible {
   .journey-count { display: none; }
 }
 
-/* ÃƒËœÃ‚ÂªÃƒËœÃ‚Â­ÃƒËœÃ‚Â³Ãƒâ„¢Ã… Ãƒâ„¢Ã¢â‚¬  ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â·ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¡ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â³Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â± Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â£ÃƒËœÃ‚Â²ÃƒËœÃ‚Â±ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±Ãƒâ„¢Ã¢â‚¬Â¡ÃƒËœÃ‚Â§ */
+/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â¨Ã˜Â·Ã˜Â§Ã™â€šÃ˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â³Ã™Ë†Ã˜Â± Ã™Ë†Ã˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â±Ã™â€¡Ã˜Â§ */
 .surah-card {
   display: flex;
   align-items: stretch;
@@ -2331,7 +2331,7 @@ button:focus-visible, input:focus-visible {
   cursor: default;
 }
 
-/* ÃƒËœÃ‚ÂªÃƒËœÃ‚Â­ÃƒËœÃ‚Â³Ãƒâ„¢Ã… Ãƒâ„¢Ã¢â‚¬  ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã… ÃƒËœÃ‚Â²ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¬ÃƒËœÃ‚Â¯Ãƒâ„¢Ã… ÃƒËœÃ‚Â¯ÃƒËœÃ‚Â© */
+/* Ã˜ÂªÃ˜Â­Ã˜Â³Ã™Å Ã™â€  Ã˜Â§Ã™â€žÃ™â€¦Ã™Å Ã˜Â²Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â© */
 .daily-card {
   margin-top: 15px;
 }
@@ -2674,7 +2674,7 @@ button:focus-visible, input:focus-visible {
 
 
 /* =========================================
-   HIFDHI ADAPTIVE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â PROFILE SELECTION
+   HIFDHI ADAPTIVE Ã¢â‚¬â€ PROFILE SELECTION
 ========================================= */
 
 .profile-onboarding {
@@ -3172,7 +3172,7 @@ button:focus-visible, input:focus-visible {
     url("/images/hifdhi-bg.png") center / cover no-repeat;
 }
 
-/* HIFDHI Adaptive ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â dedicated dashboards for each learning profile */
+/* HIFDHI Adaptive Ã¢â‚¬â€ dedicated dashboards for each learning profile */
 .adaptive-dashboard { padding-bottom: 36px; }
 .adaptive-welcome {
   display: flex; align-items: center; justify-content: space-between; gap: 28px;
@@ -3301,7 +3301,7 @@ button:focus-visible, input:focus-visible {
 }
 .child-hero-v2::before,
 .child-hero-v2::after {
-  content: "âœ¦ Â· âœ§ Â· âœ¦";
+  content: "✦ · ✧ · ✦";
   position: absolute;
   color: #ffe19a;
   letter-spacing: 8px;
@@ -3928,7 +3928,7 @@ button:focus-visible, input:focus-visible {
 }
 
 /* ==================================
-   HIFDHI â€” STUDENT PREMIUM THEME
+   HIFDHI — STUDENT PREMIUM THEME
 ================================== */
 
 .app[data-theme="student"] {
@@ -4108,7 +4108,7 @@ button:focus-visible, input:focus-visible {
 }
 
 .student-daily-verse .daily-card::before {
-  content: "Ûž";
+  content: "۞";
   display: block;
   color: rgba(244, 199, 107, .65);
   font-size: 38px;
@@ -4624,7 +4624,7 @@ button:focus-visible, input:focus-visible {
 }
 
 .student-heart-page .emotion-button::before {
-  content: "âœ¦";
+  content: "✦";
   display: block;
   color: #f4d48a;
   font-size: 17px;
@@ -4660,7 +4660,7 @@ button:focus-visible, input:focus-visible {
 }
 
 .student-heart-page .reflection-card::before {
-  content: "Ûž";
+  content: "۞";
   display: block;
   text-align: center;
   color: rgba(244,199,107,.7);
@@ -4830,7 +4830,7 @@ button:focus-visible, input:focus-visible {
   background-repeat: no-repeat !important;
 }
 
-/* ===== HIFDHI â€” Green Dashboard Theme ===== */
+/* ===== HIFDHI — Green Dashboard Theme ===== */
 
 :root {
   --green-deep: #092b24;
@@ -4841,12 +4841,12 @@ button:focus-visible, input:focus-visible {
   --green-gold: #d7bd79;
 }
 
-/* Ø§Ù„Ø®Ù„ÙÙŠØ© Ø§Ù„Ø¹Ø§Ù…Ø© Ù„Ù„ÙˆØ­Ø© */
+/* الخلفية العامة للوحة */
 .page-content {
   --border: rgba(158, 207, 177, .16);
 }
 
-/* Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª */
+/* بطاقات الإحصائيات */
 .stats-grid .stat-card {
   background: linear-gradient(135deg, #174d3b, #0d3028) !important;
   border-color: rgba(166, 215, 184, .2);
@@ -4861,13 +4861,13 @@ button:focus-visible, input:focus-visible {
   color: #b3cdbb;
 }
 
-/* Ø£ÙŠÙ‚ÙˆÙ†Ø§Øª Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª */
+/* أيقونات الإحصائيات */
 .stats-grid .stat-icon {
   color: #d7efdf !important;
   background: rgba(123, 190, 147, .15) !important;
 }
 
-/* Ø¨Ø·Ø§Ù‚Ø© Ø¥Ù†Ø¬Ø§Ø² Ø§Ù„Ø­ÙØ¸ */
+/* بطاقة إنجاز الحفظ */
 .progress-card {
   background: linear-gradient(120deg, #174d3b, #0b2d25) !important;
   border-color: rgba(166, 215, 184, .2);
@@ -4887,7 +4887,7 @@ button:focus-visible, input:focus-visible {
   box-shadow: 0 0 14px rgba(91, 181, 138, .25);
 }
 
-/* Ø¨Ø·Ø§Ù‚Ø§Øª Ø§ÙƒØªØ´Ù Ø­ÙÙÙ’Ø¸ÙÙŠ ÙˆØ±ÙÙ‚Ø© Ù‚Ø±Ø¢Ù†ÙŠØ© ÙŠÙˆÙ…ÙŠØ© */
+/* بطاقات اكتشف حِفْظِي ورفقة قرآنية يومية */
 .features-grid .feature-card {
   background: linear-gradient(145deg, #174d3b, #0d3028) !important;
   border-color: rgba(166, 215, 184, .18);
@@ -4916,7 +4916,7 @@ button:focus-visible, input:focus-visible {
   color: #d7bd79;
 }
 
-/* Ø¹Ù†Ø§ÙˆÙŠÙ† Ø§Ù„Ø£Ù‚Ø³Ø§Ù… */
+/* عناوين الأقسام */
 .section-kicker {
   color: #a9d2b5;
 }
@@ -4925,7 +4925,7 @@ button:focus-visible, input:focus-visible {
   color: #e6f4e9;
 }
 
-/* ØªØ£Ø«ÙŠØ± Ø®ÙÙŠÙ Ø¹Ù†Ø¯ Ø§Ù„Ù…Ø±ÙˆØ± */
+/* تأثير خفيف عند المرور */
 .stat-card,
 .feature-card {
   transition: .25s ease;
@@ -4937,7 +4937,7 @@ button:focus-visible, input:focus-visible {
 }
 
 /* =====================================
-   JOURNEY MAP â€” GREEN THEME
+   JOURNEY MAP — GREEN THEME
 ===================================== */
 
 .feature-page .journey-map {
@@ -5018,7 +5018,7 @@ button:focus-visible, input:focus-visible {
   color: #b0cdbb;
 }
 
-/* Green theme â€” content inside dashboard cards */
+/* Green theme — content inside dashboard cards */
 .feature-card,
 .feature-card h4,
 .feature-card p,
@@ -5044,90 +5044,148 @@ button:focus-visible, input:focus-visible {
   color: #ffffff !important;
 }
 
-
 /* =========================================
-   TEACHER MODE â€” BLUE GRADIENT IDENTITY
-   Applies to the profile card and teacher dashboard only.
+   TEACHER MODE â€” COMPLETE BLUE PALETTE
+   Unifies every dashboard accent/card with blue.
+   Other profiles remain unchanged.
 ========================================= */
-
-.profile-onboarding.welcome-page .profile-choice-teacher {
-  --profile-accent: rgba(74, 153, 255, .34);
-  --profile-border: #83c5ff;
-  border-color: rgba(104, 177, 255, .82);
-  background:
-    radial-gradient(circle at 85% 12%, rgba(70, 151, 255, .24), transparent 38%),
-    linear-gradient(145deg, rgba(20, 57, 105, .94), rgba(8, 27, 59, .97) 68%, rgba(6, 19, 43, .98));
-  box-shadow:
-    0 14px 38px rgba(0, 0, 0, .24),
-    inset 0 1px rgba(224, 240, 255, .14),
-    0 0 26px rgba(54, 133, 224, .10);
-}
-
-.profile-onboarding.welcome-page .profile-choice-teacher:hover {
-  border-color: #b3dcff;
-  box-shadow:
-    0 18px 42px rgba(0, 0, 0, .28),
-    0 0 30px rgba(64, 150, 255, .18);
-}
-
-.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-icon {
-  color: #c6e5ff;
-  border-color: rgba(153, 207, 255, .48);
-  background: linear-gradient(145deg, rgba(104, 177, 255, .22), rgba(35, 91, 157, .18));
-}
-
-.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-en {
-  color: #a9d5ff;
-}
-
-.profile-onboarding.welcome-page .profile-choice-teacher > strong {
-  color: #f1f8ff;
-}
-
-.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-description,
-.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-details {
-  color: rgba(222, 238, 255, .88);
-}
-
-.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-action {
-  color: #a9d5ff;
-}
-
-.profile-onboarding.welcome-page .profile-choice-teacher .profile-choice-action svg {
-  color: #8bc5ff;
-}
-
-/* Teacher dashboard palette */
 .app[data-theme="teacher"] {
-  --theme-accent: #9bcfff;
-  --theme-accent-bg: rgba(76, 151, 225, .16);
+  --theme-accent: #a9d5ff;
+  --theme-accent-bg: rgba(91, 163, 232, .16);
+  --border: rgba(126, 184, 238, .22);
+  --gold: #b9dcff;
 }
 
-.app[data-theme="teacher"] .sidebar {
-  background: linear-gradient(180deg, #102f55 0%, #091d38 100%);
-}
-
-.app[data-theme="teacher"] .hero {
+/* Teacher introduction banner (was purple) */
+.app[data-theme="teacher"] .teacher-welcome {
+  color: #edf6ff;
+  border: 1px solid rgba(130, 190, 246, .34) !important;
   background:
-    radial-gradient(circle at 77% 50%, rgba(105, 177, 255, .23), transparent 26%),
-    linear-gradient(112deg, #174b80 0%, #10345e 57%, #091f3d 100%);
+    radial-gradient(circle at 90% 10%, rgba(112, 181, 246, .24), transparent 36%),
+    linear-gradient(115deg, #174d80 0%, #12365f 55%, #0b2444 100%) !important;
+  box-shadow: inset 0 1px rgba(230, 244, 255, .10), 0 12px 30px rgba(0, 0, 0, .16);
+}
+.app[data-theme="teacher"] .teacher-welcome .adaptive-kicker,
+.app[data-theme="teacher"] .teacher-welcome .adaptive-welcome-copy h2 {
+  color: #eff7ff;
+}
+.app[data-theme="teacher"] .teacher-welcome .adaptive-welcome-copy p {
+  color: #c4ddf5;
+}
+.app[data-theme="teacher"] .teacher-preview-note {
+  color: #b8ddff;
+  border-color: rgba(157, 207, 250, .48);
+  background: rgba(5, 25, 49, .34);
+}
+.app[data-theme="teacher"] .teacher-preview-note strong { color: #f0f8ff; }
+.app[data-theme="teacher"] .teacher-preview-note span { color: #bdd5ed; }
+.app[data-theme="teacher"] .adaptive-primary {
+  color: #0c2d4d;
+  background: linear-gradient(135deg, #d8edff, #8fc8f8);
+}
+.app[data-theme="teacher"] .adaptive-secondary {
+  color: #e0efff;
+  border-color: rgba(153, 200, 242, .35);
+  background: rgba(7, 28, 53, .30);
 }
 
-.app[data-theme="teacher"] .brand-icon,
+/* Main Quran hero */
+.app[data-theme="teacher"] .hero {
+  border-color: rgba(113, 178, 238, .30);
+  background:
+    radial-gradient(circle at 77% 50%, rgba(116, 185, 250, .25), transparent 28%),
+    linear-gradient(112deg, #205b91 0%, #164675 55%, #0b2547 100%) !important;
+}
+.app[data-theme="teacher"] .hero-kicker {
+  color: #c5e3ff;
+  border-color: rgba(169, 211, 250, .32);
+  background: rgba(5, 30, 57, .25);
+}
+.app[data-theme="teacher"] .hero h2 { color: #f4f9ff; }
+.app[data-theme="teacher"] .hero p { color: #c6ddf3; }
+.app[data-theme="teacher"] .hero-decoration { color: #b9ddff; }
+.app[data-theme="teacher"] .hero-book {
+  color: #d9edff;
+  background: rgba(160, 207, 249, .13);
+  border-color: rgba(178, 216, 250, .35);
+}
+.app[data-theme="teacher"] .hero-orbit { border-color: rgba(177, 215, 248, .22); }
+.app[data-theme="teacher"] .hero-sparkle { color: #c5e3ff; }
 .app[data-theme="teacher"] .primary-button {
-  color: #102b49;
-  background: linear-gradient(135deg, #d9efff, #8fc7f5);
+  color: #102e4d !important;
+  background: linear-gradient(135deg, #e0f1ff, #91cafa) !important;
+  border-color: rgba(221, 241, 255, .55);
 }
 
+/* Statistics: convert green cards and gold/purple icons to blue */
+.app[data-theme="teacher"] .stats-grid .stat-card {
+  color: #eff7ff !important;
+  border: 1px solid rgba(125, 187, 245, .28) !important;
+  background: linear-gradient(145deg, #174b78 0%, #10365e 58%, #0b294b 100%) !important;
+  box-shadow: inset 0 1px rgba(222, 240, 255, .07);
+}
+.app[data-theme="teacher"] .stats-grid .stat-card:hover {
+  border-color: rgba(163, 211, 255, .48) !important;
+  background: linear-gradient(145deg, #205d91, #123e69) !important;
+  box-shadow: 0 10px 28px rgba(1, 13, 29, .30), 0 0 18px rgba(77, 153, 224, .12);
+}
+.app[data-theme="teacher"] .stats-grid .stat-icon,
+.app[data-theme="teacher"] .stats-grid .stat-icon.blue,
+.app[data-theme="teacher"] .stats-grid .stat-icon.gold,
+.app[data-theme="teacher"] .stats-grid .stat-icon.purple,
+.app[data-theme="teacher"] .stats-grid .stat-icon.silver {
+  color: #d9edff !important;
+  background: rgba(150, 202, 249, .16) !important;
+  border: 1px solid rgba(164, 210, 250, .20);
+}
+.app[data-theme="teacher"] .stats-grid .stat-number { color: #f1f8ff !important; }
+.app[data-theme="teacher"] .stats-grid .stat-label { color: #c0d9f0 !important; }
+
+/* Progress, feature cards and section labels */
+.app[data-theme="teacher"] .progress-card {
+  color: #edf6ff;
+  border-color: rgba(125, 187, 245, .28) !important;
+  background: linear-gradient(135deg, #174b78, #0c2b4b) !important;
+}
+.app[data-theme="teacher"] .progress-card h3,
+.app[data-theme="teacher"] .progress-percent { color: #eff7ff !important; }
+.app[data-theme="teacher"] .progress-track { background: rgba(3, 19, 39, .65) !important; }
+.app[data-theme="teacher"] .progress-fill {
+  background: linear-gradient(90deg, #5ba7e8, #c1e2ff) !important;
+  box-shadow: 0 0 14px rgba(91, 167, 232, .28) !important;
+}
+.app[data-theme="teacher"] .features-grid .feature-card {
+  color: #edf6ff;
+  border-color: rgba(125, 187, 245, .25) !important;
+  background: linear-gradient(145deg, #174b78, #0d2e50) !important;
+}
+.app[data-theme="teacher"] .features-grid .feature-card:hover {
+  border-color: rgba(163, 211, 255, .45) !important;
+  background: linear-gradient(145deg, #205d91, #123e69) !important;
+}
+.app[data-theme="teacher"] .feature-card .feature-icon {
+  color: #d9edff !important;
+  border-color: rgba(164, 210, 250, .22);
+  background: rgba(150, 202, 249, .16) !important;
+}
+.app[data-theme="teacher"] .feature-card h4 { color: #eff7ff !important; }
+.app[data-theme="teacher"] .feature-card p { color: #c0d9f0 !important; }
+.app[data-theme="teacher"] .feature-card .feature-link { color: #b9dcff !important; }
+.app[data-theme="teacher"] .section-kicker { color: #a9d5ff !important; }
+.app[data-theme="teacher"] .section-heading h3 { color: #edf6ff !important; }
+.app[data-theme="teacher"] .section-note { color: #9ebbd8 !important; }
+
+/* Blue accents for shared controls inside teacher mode */
+.app[data-theme="teacher"] button:not(.danger):focus-visible,
+.app[data-theme="teacher"] a:focus-visible {
+  outline-color: #9bcfff;
+}
 .app[data-theme="teacher"] .nav-item.active {
-  color: #edf7ff;
-  background: rgba(91, 165, 235, .17);
-  border-color: rgba(123, 190, 250, .30);
-  box-shadow: inset -3px 0 0 #8fc7f5;
+  color: #eff7ff !important;
+  background: rgba(91, 163, 232, .19) !important;
+  border-color: rgba(123, 190, 250, .34) !important;
+  box-shadow: inset -3px 0 0 #91cafa !important;
 }
-
 .app[data-theme="teacher"] .nav-item.active svg,
-.app[data-theme="teacher"] .nav-active-dot {
-  color: #a9d5ff;
-  background: #a9d5ff;
+.app[data-theme="teacher"] .nav-active-dot { color: #b9dcff !important; background: #b9dcff !important; 
 }
