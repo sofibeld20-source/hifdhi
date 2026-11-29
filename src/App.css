@@ -4829,3 +4829,109 @@ button:focus-visible, input:focus-visible {
   background-position: center !important;
   background-repeat: no-repeat !important;
 }
+
+/* ===== HIFDHI — Green Dashboard Theme ===== */
+
+:root {
+  --green-deep: #092b24;
+  --green-dark: #104536;
+  --green-main: #1b6b50;
+  --green-soft: #2d8968;
+  --green-light: #b9dfc9;
+  --green-gold: #d7bd79;
+}
+
+/* الخلفية العامة للوحة */
+.page-content {
+  --border: rgba(158, 207, 177, .16);
+}
+
+/* بطاقات الإحصائيات */
+.stats-grid .stat-card {
+  background: linear-gradient(135deg, #174d3b, #0d3028) !important;
+  border-color: rgba(166, 215, 184, .2);
+  color: #f0f8f2;
+}
+
+.stats-grid .stat-number {
+  color: #e5f5e9;
+}
+
+.stats-grid .stat-label {
+  color: #b3cdbb;
+}
+
+/* أيقونات الإحصائيات */
+.stats-grid .stat-icon {
+  color: #d7efdf !important;
+  background: rgba(123, 190, 147, .15) !important;
+}
+
+/* بطاقة إنجاز الحفظ */
+.progress-card {
+  background: linear-gradient(120deg, #174d3b, #0b2d25) !important;
+  border-color: rgba(166, 215, 184, .2);
+}
+
+.progress-top h3,
+.progress-percent {
+  color: #e8f5eb;
+}
+
+.progress-track {
+  background: rgba(3, 22, 17, .65);
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #5bb58a, #d7bd79) !important;
+  box-shadow: 0 0 14px rgba(91, 181, 138, .25);
+}
+
+/* بطاقات اكتشف حِفْظِي ورفقة قرآنية يومية */
+.features-grid .feature-card {
+  background: linear-gradient(145deg, #174d3b, #0d3028) !important;
+  border-color: rgba(166, 215, 184, .18);
+}
+
+.features-grid .feature-card:hover {
+  background: linear-gradient(145deg, #21664c, #104032) !important;
+  border-color: rgba(183, 224, 194, .38);
+}
+
+.feature-card .feature-icon {
+  color: #d7efdf;
+  background: rgba(123, 190, 147, .15);
+  border-color: rgba(166, 215, 184, .2);
+}
+
+.feature-card h4 {
+  color: #edf8ef;
+}
+
+.feature-card p {
+  color: #b4cdbb;
+}
+
+.feature-card .feature-link {
+  color: #d7bd79;
+}
+
+/* عناوين الأقسام */
+.section-kicker {
+  color: #a9d2b5;
+}
+
+.section-heading h3 {
+  color: #e6f4e9;
+}
+
+/* تأثير خفيف عند المرور */
+.stat-card,
+.feature-card {
+  transition: .25s ease;
+}
+
+.stat-card:hover,
+.feature-card:hover {
+  box-shadow: 0 10px 28px rgba(3, 25, 18, .25);
+}
