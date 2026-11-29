@@ -4935,34 +4935,85 @@ button:focus-visible, input:focus-visible {
 .feature-card:hover {
   box-shadow: 0 10px 28px rgba(3, 25, 18, .25);
 }
-/* رفقة قرآنية يومية — Green Theme */
-.new-features-grid .feature-card {
-  background: linear-gradient(145deg, #174d3b, #0d3028) !important;
-  border: 1px solid rgba(116, 190, 151, 0.22) !important;
-  color: #f0f8f2 !important;
-  transition: all 0.25s ease;
+
+/* =====================================
+   JOURNEY MAP — GREEN THEME
+===================================== */
+
+.feature-page .journey-map {
+  background: linear-gradient(145deg, #174d3b, #0d3027);
+  border: 1px solid rgba(115, 190, 151, 0.28);
+  border-radius: 18px;
+  padding: 24px;
 }
 
-.new-features-grid .feature-card:hover {
-  background: linear-gradient(145deg, #20634a, #124333) !important;
-  border-color: rgba(145, 215, 174, 0.5) !important;
-  transform: translateY(-4px);
+.feature-page .journey-node {
+  background: rgba(5, 35, 25, 0.35);
+  border: 1px solid rgba(130, 195, 153, 0.2);
+  border-radius: 14px;
+  padding: 16px;
+  color: #e5f4eb;
 }
 
-.new-features-grid .feature-icon {
-  background: rgba(112, 190, 145, 0.13) !important;
-  border: 1px solid rgba(145, 215, 174, 0.25) !important;
-  color: #a8e0bd !important;
+.feature-page .journey-node strong {
+  color: #e5f4eb;
 }
 
-.new-features-grid .feature-card h4 {
-  color: #f0f8f2 !important;
+.feature-page .journey-node p {
+  color: #b0cdbb;
 }
 
-.new-features-grid .feature-card p {
-  color: #b8d4c2 !important;
+.feature-page .journey-node-icon {
+  background: rgba(74, 150, 105, 0.2);
+  color: #b8e4c9;
+  border: 1px solid rgba(130, 195, 153, 0.25);
 }
 
-.new-features-grid .feature-link {
-  color: #a8e0bd !important;
+.feature-page .journey-node-icon.gold-node {
+  background: rgba(74, 150, 105, 0.2);
+  color: #c4e9d0;
+}
+
+.feature-page .journey-count {
+  color: #c4e9d0;
+  background: rgba(74, 150, 105, 0.18);
+  border: 1px solid rgba(130, 195, 153, 0.2);
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+.feature-page .journey-line {
+  background: linear-gradient(
+    to bottom,
+    rgba(130, 195, 153, 0.55),
+    rgba(130, 195, 153, 0.12)
+  );
+}
+
+/* Progress card */
+.feature-page .progress-card {
+  background: linear-gradient(135deg, #174d3b, #0d3027) !important;
+  border: 1px solid rgba(115, 190, 151, 0.28);
+  border-radius: 18px;
+  color: #e5f4eb;
+}
+
+.feature-page .progress-card h3 {
+  color: #e5f4eb;
+}
+
+.feature-page .progress-percent {
+  color: #c4e9d0;
+}
+
+.feature-page .progress-track {
+  background: rgba(5, 35, 25, 0.55);
+}
+
+.feature-page .progress-fill {
+  background: linear-gradient(90deg, #3b9b68, #9bd5ad);
+}
+
+.feature-page .progress-bottom {
+  color: #b0cdbb;
 }
