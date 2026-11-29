@@ -5017,3 +5017,29 @@ button:focus-visible, input:focus-visible {
 .feature-page .progress-bottom {
   color: #b0cdbb;
 }
+
+/* Green theme — content inside dashboard cards */
+.feature-card,
+.feature-card h4,
+.feature-card p,
+.feature-card .feature-link {
+  color: #e5f4eb !important;
+}
+
+.feature-card .feature-icon {
+  color: #b8e4c9 !important;
+  background: rgba(74, 150, 105, 0.2) !important;
+  border-color: rgba(130, 195, 153, 0.3) !important;
+}
+
+.feature-card .feature-link svg,
+.feature-card .feature-icon svg {
+  color: #b8e4c9 !important;
+  stroke: #b8e4c9 !important;
+}
+
+.feature-card:hover h4,
+.feature-card:hover p,
+.feature-card:hover .feature-link {
+  color: #ffffff !important;
+}
