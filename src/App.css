@@ -5447,3 +5447,64 @@ button:focus-visible, input:focus-visible {
     padding: 14px;
   }
 }
+/* STUDENT MODE — Purple Dashboard */
+.app[data-theme="student"] .page-content .stats-grid .stat-card {
+  background: linear-gradient(135deg, #39285f, #211b3d) !important;
+  border-color: rgba(190, 160, 255, .28) !important;
+  color: #f4edff !important;
+}
+
+.app[data-theme="student"] .page-content .stats-grid .stat-number {
+  color: #e2c7ff !important;
+}
+
+.app[data-theme="student"] .page-content .stats-grid .stat-label {
+  color: #c9b9e8 !important;
+}
+
+.app[data-theme="student"] .page-content .stats-grid .stat-icon {
+  color: #e3ceff !important;
+  background: rgba(190, 160, 255, .14) !important;
+}
+
+.app[data-theme="student"] .page-content .progress-card {
+  background: linear-gradient(135deg, #39285f, #211b3d) !important;
+  border-color: rgba(190, 160, 255, .28) !important;
+}
+
+.app[data-theme="student"] .page-content .progress-top h3,
+.app[data-theme="student"] .page-content .progress-percent {
+  color: #f0e4ff !important;
+}
+
+.app[data-theme="student"] .page-content .progress-fill {
+  background: linear-gradient(90deg, #8061bd, #c9a8ff) !important;
+}
+
+.app[data-theme="student"] .page-content .features-grid .feature-card {
+  background: linear-gradient(145deg, #39285f, #211b3d) !important;
+  border-color: rgba(190, 160, 255, .25) !important;
+}
+
+.app[data-theme="student"] .page-content .features-grid .feature-card:hover {
+  background: linear-gradient(145deg, #4b3678, #2c2450) !important;
+  border-color: rgba(205, 178, 255, .5) !important;
+}
+
+.app[data-theme="student"] .page-content .feature-card .feature-icon {
+  color: #e3ceff !important;
+  background: rgba(190, 160, 255, .15) !important;
+  border-color: rgba(190, 160, 255, .25) !important;
+}
+
+.app[data-theme="student"] .page-content .feature-card h4 {
+  color: #f0e5ff !important;
+}
+
+.app[data-theme="student"] .page-content .feature-card p {
+  color: #c9b9e8 !important;
+}
+
+.app[data-theme="student"] .page-content .feature-card .feature-link {
+  color: #d8bdff !important;
+}
